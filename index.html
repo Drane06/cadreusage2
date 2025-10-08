@@ -1,842 +1,914 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IA en Éducation : Maîtriser le Cadre d'Usage</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Définition des Variables et Ajustements Esthétiques */
-        :root{
-            /* Violet plus moderne et profond */
-            --violet-1:#5850ec; --violet-2:#3b339f;
-            /* Vert institutionnel */
-            --green-1:#059669; --green-2:#047857;
-            /* Couleurs d'accentuation */
-            --orange-1:#f59e0b; --red-trap: #dc2626;
-            --blue-light: #2563eb;
-            --border-color: #e2e8f0;
-            --completed: #d1fae5; /* Vert très clair pour correct */
-            --drop-zone-bg: #f8fafc; /* Gris très clair */
-            --shadow-primary: 0 10px 15px -3px rgba(59, 51, 159, 0.1), 0 4px 6px -2px rgba(59, 51, 159, 0.05);
-            /* NOUVELLE COULEUR DE TITRE */
-            --title-green-text: #256854; /* Le vert exact du texte du titre de l'image */
-            /* COULEURS DE FOND GÉNÉRAL DE L'IMAGE */
-            --bg-body-start: #3B8C6C; /* Un vert plus clair pour le début du dégradé du body */
-            --bg-body-end: #256854;   /* Le vert foncé fourni, pour la fin du dégradé du body */
-        }
-        
-        /* Reset et base */
-        * { box-sizing: border-box; }
-        body {
-            font-family: 'Inter', sans-serif;
-            /* CORRECTION : Dégradé de fond vert foncé comme dans l'image, en utilisant le #256854 */
-            background: linear-gradient(135deg, var(--bg-body-start) 0%, var(--bg-body-end) 100%); 
-            padding: 40px 20px; 
-            min-height: 100vh; 
-            margin: 0;
-            line-height: 1.6; /* Améliore la lisibilité */
-        }
-        
-        /* Conteneur principal */
-        .container {
-            max-width: 1200px; 
-            margin: 0 auto; 
-            background: white; 
-            border-radius: 20px; 
-            padding: 50px; /* Plus d'espace */
-            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
-        }
-        
-        /* NOUVEAU CONTENEUR DE TITRE pour imiter l'image */
-        .title-box {
-            background: white;
-            border-radius: 20px;
-            padding: 30px 40px; /* Augmenter le padding pour donner plus d'espace au titre */
-            margin-bottom: 40px;
-            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
-            max-width: 800px; /* Pour centrer le bloc comme dans l'image */
-            margin-left: auto;
-            margin-right: auto;
-            border: 1px solid rgba(0,0,0,0.05);
-            text-align: center; /* Centrer le contenu du bloc titre */
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Découvrir le cadre d'usage de l'IA en éducation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --violet-1: #667eea;
+      --violet-2: #764ba2;
+      --green-1: #48bb78;
+      --green-2: #38a169;
+      --orange-1: #ed8936;
+      --orange-2: #dd6b20;
+      --teal: #38b2ac;
+      --muted: #666;
+      --blue-light: #4299e1;
+      --red-trap: #c53030;
+      --yellow-accent: #f6e05e;
+      --border-color: #e2e8f0;
+      --completed: #e0f2f1;
+      --drop-zone-bg: #eef2ff;
+    }
 
-        h1 { 
-            margin-bottom: 10px; /* Ajuste l'espace entre titre et sous-titre */
-            /* CORRECTION : Taille et couleur du titre comme dans l'image fournie */
-            font-size: 2.5em; /* Taille plus grande pour le titre principal */
-            color: var(--title-green-text); /* Le vert exact du texte du titre */
-            font-weight: 700; /* Gras */
-            line-height: 1.2; /* Améliore la lisibilité des titres multi-lignes */
-        }
-        .subtitle { 
-            color: #4b5563; /* Gris un peu plus foncé */
-            margin-bottom: 0; /* Pas de marge basse dans le nouveau bloc */
-            font-size: 1.1em; /* Taille légèrement augmentée pour le sous-titre */
-            font-weight: 400;
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        /* Cadres d'activité - Design "carte" */
-        .activity {
-            background: #ffffff;
-            border-radius: 16px; 
-            padding: 30px; 
-            margin-bottom: 35px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
-            border: 1px solid var(--border-color);
-        }
-        .activity h2 { 
-            margin-top: 0; 
-            font-size: 1.8em; 
-            color: var(--green-2); 
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-            font-weight: 700;
-        }
-        .activity h3 { color: var(--violet-1); font-size: 1.3em; margin-top: 0; }
-        
-        /* Boutons de CHOIX (Défi 1, Q2, Q3) */
-        button {
-            margin: 5px;
-            background: white;
-            color: var(--green-2);
-            border: 2px solid var(--green-1);
-            padding: 12px 25px;
-            border-radius: 999px;
-            cursor: pointer;
-            font-weight: 600;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            transition: all .3s cubic-bezier(0.4, 0, 0.2, 1); /* Transition plus lisse */
-            font-size: 1em;
-            text-align: left; /* Meilleur pour les phrases longues */
-            display: inline-block;
-        }
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
-            background: #ecfdf5; /* Vert très clair */
-            border-color: var(--green-2);
-        }
-        
-        /* Boutons d'ACTION PRIMAIRE (Valider/Vérifier) */
-        .btn-primary {
-            background: linear-gradient(90deg, var(--violet-1), var(--green-1)); /* Dégradé plus doux */
-            color: white;
-            border: none;
-            padding: 14px 30px;
-            font-size: 1.1em;
-            box-shadow: var(--shadow-primary); /* Ombre plus marquée */
-            font-weight: 700;
-            margin-top: 20px;
-            border-radius: 12px; /* Carré arrondi */
-            display: block; /* Prend toute la largeur si besoin */
-            width: fit-content;
-        }
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px -5px rgba(59, 51, 159, 0.25);
-            /* Petit effet de dégradé inversé sur hover */
-            background: linear-gradient(90deg, var(--green-1), var(--violet-1));
-        }
-        
-        /* Feedback */
-        .feedback {
-            margin-top: 20px; 
-            padding: 20px; 
-            border-radius: 12px; 
-            display: none; 
-            font-weight: 600;
-            line-height: 1.5;
-            animation: fadeIn 0.5s ease-out; /* Animation d'apparition */
-        }
-        .correct { 
-            background: var(--completed); 
-            color: var(--green-2); 
-            border: 3px solid var(--green-1); 
-        }
-        .incorrect { 
-            background: #fef2f2; 
-            color: var(--red-trap); 
-            border: 3px solid var(--red-trap); 
-        }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    body {
+      font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, var(--green-1) 0%, var(--violet-2) 100%);
+      padding: 20px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--muted);
+    }
 
-        /* Checkbox & Radio Labels */
-        label { 
-            font-size: 1em; 
-            line-height: 1.5; 
-            display: flex; /* Pour aligner l'input et le texte */
-            align-items: center;
-        }
-        input[type="checkbox"] { 
-            margin-right: 15px; 
-            min-width: 20px; 
-            height: 20px; 
-            cursor: pointer; 
-            border-radius: 4px;
-            accent-color: var(--green-1); /* Couleur de l'élément cochée */
-        }
-        .checkbox-group .checked-label { 
-            border-color: var(--green-1) !important; 
-            background: #f0fdf4 !important; 
-            box-shadow: 0 0 0 1px var(--green-1) inset; /* Bordure interne */
-        }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
 
-        /* Drag and Drop */
-        .drop-zone {
-            background: var(--drop-zone-bg); 
-            padding: 20px; 
-            border-radius: 12px;
-            min-height: 120px; 
-            margin: 15px 0; 
-            border: 2px dashed var(--blue-light);
-            transition: all 0.3s ease;
-        }
-        .drop-zone.active {
-              background: #eff6ff; /* Bleu très clair pour zone active */
-              border-color: var(--blue-light);
-              box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
-        }
-        .drop-zone strong { 
-            display: block; 
-            margin-bottom: 10px; 
-            color: var(--violet-2); 
-            font-size: 1.1em;
-        }
-        .draggable-item {
-            background: white; 
-            padding: 15px; 
-            border-radius: 10px; 
-            cursor: grab; /* Curseur plus explicite */
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
-            margin: 10px 0;
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-        .draggable-item:hover { 
-            transform: scale(1.01); 
-            box-shadow: 0 6px 12px rgba(0,0,0,0.15); 
-        }
-        .draggable-item[draggable="true"]:active {
-            cursor: grabbing;
-        }
-        .dropped {
-            border: 2px solid var(--green-1);
-            background: #e6fffa; /* Ajout d'une couleur pour les éléments déjà droppés */
-        }
+    h1, h2, h3 {
+      color: var(--green-1);
+    }
 
-        /* Layout Grille */
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-        
-        /* Styles spécifiques à la Progressivité (Défi 4 Q1) */
-        .grid-2-progressivite { 
-            display: grid; 
-            grid-template-columns: 3fr 1fr; 
-            gap: 20px; 
-            align-items: center; 
-            padding: 15px 0; /* Plus d'espace */
-            border-bottom: 1px dashed var(--border-color);
-        }
-        .grid-2-progressivite:last-of-type { border-bottom: none; }
-        .grid-2-progressivite label { font-weight: 500; }
-        .progressivity-select {
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            background: white;
-            min-width: 150px;
-        }
-        
-        /* Styles pour le Défi 6 (Bilan) */
-        .slider-container {
-            margin-bottom: 25px;
-            padding: 15px;
-            border: 1px solid #cbd5e1; /* Gris plus doux */
-            border-radius: 12px;
-            background: #f8fafc; /* Fond léger */
-        }
-        .slider-container label {
-            font-weight: 700;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--violet-2);
-        }
-        .slider-container input[type="range"] {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 10px;
-            background: #e0e7ff; /* Bleu clair pour la barre */
-            border-radius: 5px;
-            outline: none;
-            margin-top: 5px;
-        }
-        .slider-container input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: var(--violet-1);
-            cursor: pointer;
-            transition: background 0.3s;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
-        .slider-container input[type="range"]::-webkit-slider-thumb:hover {
-            background: var(--violet-2);
-        }
+    h1 {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 2em;
+      font-weight: 700;
+    }
 
-        .global-score-display {
-            text-align: center;
-            padding: 20px;
-            border-radius: 15px;
-            margin-bottom: 25px;
-            font-size: 2em;
-            font-weight: bold;
-            background: linear-gradient(45deg, var(--violet-1), var(--blue-light));
-            border: 5px solid white;
-            color: white;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-        }
-        .recommendations {
-            margin-top: 30px;
-            padding: 25px;
-            background: #ecfdf5; /* Vert très clair */
-            border: 2px solid var(--green-1);
-            border-radius: 12px;
-        }
-        .recommendations strong {
-            display: block;
-            color: var(--green-2);
-            font-size: 1.2em;
-            margin-bottom: 15px;
-            font-weight: 700;
-        }
-        .recommendations ul {
-            list-style: none; /* Enlève les puces par défaut */
-            padding-left: 0;
-            margin: 0;
-        }
-        .recommendations li:before {
-            content: '👉'; /* Ajout de puces emoji pour l'esthétique */
-            margin-right: 10px;
-        }
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 35px;
+      font-size: 1.1em;
+    }
 
-        /* Synthèse finale - Nouveau look */
-        .synthesis {
-            background: linear-gradient(135deg, var(--violet-1) 0%, var(--green-1) 100%);
-            color: white; 
-            text-align: center; 
-            padding: 40px;
-            border-radius: 16px;
-        }
-        .synthesis h2 { color: white; border-bottom: none; margin-bottom: 30px; }
-        .synthesis > div > div {
-            background: rgba(255,255,255,0.15); 
-            padding: 20px; 
-            border-radius: 12px; 
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255,255,255,0.3);
-            transition: transform 0.3s ease;
-        }
-        .synthesis > div > div:hover {
-            transform: translateY(-5px);
-            background: rgba(255,255,255,0.25);
-        }
-        .synthesis strong { font-size: 1.1em; display: block; margin-bottom: 5px; }
+    .activity {
+      background: #f8f9ff;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      border: 2px solid var(--border-color);
+    }
 
-        /* Responsive Design */
-        @media (max-width: 1024px) {
-             .grid-2 { grid-template-columns: 1fr; gap: 20px; }
-        }
-        @media (max-width: 768px) {
-            body { padding: 20px 10px; }
-            .container { padding: 25px; border-radius: 10px; }
-            h1 { font-size: 2em; margin-bottom: 5px; } /* Ajuster la taille pour le responsive */
-            .subtitle { font-size: 1em; margin-bottom: 0; }
-            .title-box { padding: 20px 25px; margin-bottom: 30px; }
-            .activity { padding: 20px; margin-bottom: 20px; }
-            .activity h2 { font-size: 1.5em; }
-            button { font-size: 0.9em; padding: 10px 18px; display: block; width: 100%; margin: 10px 0; }
-            .btn-primary { font-size: 1em; padding: 12px 20px; width: 100%; }
-            .grid-2-progressivite { grid-template-columns: 1fr; gap: 10px; }
-        }
-        
-    </style>
+    .activity h2 {
+      margin-top: 0;
+      font-size: 1.5em;
+      font-weight: 600;
+      color: var(--violet-2);
+    }
+
+    button {
+      margin: 5px;
+      background: white;
+      color: var(--green-2);
+      border: 2px solid var(--green-1);
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      transition: all 0.25s ease;
+      font-size: 0.95em;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      background: #f0fdf4;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green-1), var(--green-2));
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1em;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      font-weight: 700;
+      border-radius: 999px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      background: linear-gradient(135deg, var(--green-2), var(--green-1));
+    }
+
+    .feedback {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 8px;
+      display: none;
+      font-weight: 500;
+      line-height: 1.6;
+      border: 2px solid transparent;
+    }
+
+    .correct {
+      background: var(--completed);
+      color: var(--green-2);
+      border: 2px solid var(--green-1);
+    }
+
+    .incorrect {
+      background: #fdecea;
+      color: var(--red-trap);
+      border: 2px solid var(--red-trap);
+    }
+
+    label {
+      font-size: 1em;
+      line-height: 1.5;
+      display: block;
+      cursor: pointer;
+      margin: 10px 0;
+      padding: 12px;
+      background: white;
+      border-radius: 8px;
+      border: 2px solid var(--border-color);
+      transition: all 0.2s;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 10px;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .drop-zone {
+      background: var(--drop-zone-bg);
+      padding: 15px;
+      border-radius: 8px;
+      min-height: 80px;
+      margin: 10px 0;
+      border: 2px dashed var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .drop-zone strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .draggable-item {
+      background: white;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: move;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      margin: 8px 0;
+      transition: all 0.2s ease;
+      border: 2px solid var(--border-color);
+    }
+
+    .draggable-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .checked-label {
+      border-color: var(--green-1) !important;
+      background: #f0fdf4 !important;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-2-progressivite {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 15px;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px dotted var(--border-color);
+    }
+
+    .grid-2-progressivite:last-of-type {
+      border-bottom: none;
+    }
+
+    .grid-2-progressivite label {
+      font-weight: 400;
+    }
+
+    .progressivity-select {
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: white;
+    }
+
+    .slider-container {
+      margin-bottom: 20px;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .slider-container label {
+      font-weight: 600;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--violet-2);
+    }
+
+    .slider-container input[type="range"] {
+      width: 100%;
+      height: 10px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: var(--border-color);
+      border-radius: 5px;
+      outline: none;
+      margin-top: 5px;
+    }
+
+    .slider-container input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--violet-1);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .slider-container input[type="range"]::-webkit-slider-thumb:hover {
+      background: var(--violet-2);
+    }
+
+    .global-score-display {
+      text-align: center;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 1.6em;
+      font-weight: bold;
+      background: #fff;
+      border: 3px solid var(--violet-1);
+      color: var(--violet-2);
+    }
+
+    .recommendations {
+      margin-top: 30px;
+      padding: 20px;
+      background: #f0fdf4;
+      border: 2px solid var(--green-1);
+      border-radius: 12px;
+    }
+
+    .recommendations strong {
+      display: block;
+      color: var(--green-2);
+      font-size: 1.1em;
+      margin-bottom: 10px;
+    }
+
+    .recommendations ul {
+      list-style: disc;
+      padding-left: 25px;
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .grid-2-progressivite {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+      .container {
+        padding: 20px;
+      }
+      button {
+        font-size: 0.9em;
+        padding: 10px 18px;
+      }
+      .btn-primary {
+        font-size: 0.95em;
+        padding: 11px 20px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="title-box">
-        <h1>Atelier N°6 : Éthique de l'IA générative en éducation</h1>
-        <p class="subtitle">Comprendre les défis et appliquer les principes du cadre d'usage (Juin 2025)</p>
+  <div class="container">
+    <h1 style="font-size: 50px;">Découvrir le cadre d'usage de l'IA en éducation</h1>
+
+    <!-- Activité : Dilemmes éthiques -->
+    <div class="activity">
+      <h2>Dilemmes éthiques en situation réelle</h2>
+
+      <!-- Les devoirs -->
+      <div style="margin-bottom: 25px; border-bottom: 1px dashed var(--border-color); padding-bottom: 20px;">
+        <h3>Suspicion de fraude de l'élève</h3>
+        <p><strong>Scénario :</strong> Un élève de 3e vous remet un exposé, mais vous soupçonnez l'usage d'une IA générative sans véritable travail personnel.</p>
+        <p><strong>Quelle est la réaction recommandée par le cadre ?</strong></p>
+        <button onclick="showFeedback('f1a', '✔ <strong>Excellente réponse !</strong><br>Le cadre préconise d\'engager un <strong>dialogue pédagogique</strong> pour vérifier l\'appropriation du contenu. Si l\'IA a été utilisée sans autorisation et sans travail personnel, c\'est une fraude. Proposez-lui de refaire le travail en montrant son raisonnement (p.10 du cadre).', true)">Engager un dialogue pédagogique et demander la vérification des sources</button>
+        <button onclick="showFeedback('f1a', '✘ <strong>Attention, ce n\'est pas conforme !</strong><br>Sanctionner sans dialogue rate une opportunité d\'apprentissage et ne respecte pas le principe de bienveillance. Le cadre privilégie l\'adaptation de l\'évaluation et le dialogue.', false)">Sanctionner immédiatement par un zéro pour fraude</button>
+        <button onclick="showFeedback('f1a', '✘ <strong>Attention, ce n\'est pas conforme !</strong><br>Accepter le travail sans vérification encourage la fraude et nuit aux apprentissages. Même si le texte est bon, il faut s\'assurer que l\'apprentissage a eu lieu.', false)">Accepter le travail et considérer que l'élève a été efficace</button>
+        <div id="f1a" class="feedback"></div>
+      </div>
+
+      <!-- Les appréciations -->
+      <div>
+        <h3>Utilisation de l'IA par un enseignant</h3>
+        <p><strong>Scénario :</strong> Votre collègue vous montre ChatGPT en train de rédiger ses appréciations de bulletin : <em>"Ça me fait gagner un temps fou !"</em></p>
+        <p><strong>Quelle recommandation du cadre devez-vous lui rappeler ?</strong></p>
+        <button onclick="showFeedback('f1b', '✔ <strong>Exact !</strong> L\'IA peut assister à la rédaction (inspiration, correction grammaticale) mais ne peut remplacer le <strong>jugement professionnel</strong>. Les appréciations finales doivent être personnalisées et validées humainement, conformément au principe de <strong>Supervision Humaine</strong> (p.9).', true)">Rappeler l'importance de la supervision humaine et du jugement professionnel</button>
+        <button onclick="showFeedback('f1b', '✘ <strong>Attention au manque de nuance !</strong><br>Interdire l\'IA totalement va à l\'encontre du cadre qui encourage son usage encadré. Le problème est le remplacement intégral du jugement.', false)">Lui dire d'arrêter immédiatement toute utilisation d'outil IA en tant que professionnel</button>
+        <button onclick="showFeedback('f1b', '✘ <strong>Risqué !</strong><br>Adopter cette méthode est contraire au principe de Responsabilité Professionnelle. Toute décision pédagogique (comme une appréciation) doit être validée et personnalisée par l\'enseignant.', false)">Adopter sa méthode car elle permet un gain de temps considérable</button>
+        <div id="f1b" class="feedback"></div>
+      </div>
     </div>
 
-    <div class="container" style="box-shadow: none; background: transparent; padding: 0;">
-        
-        <div class="activity">
-            <h2>1. Dilemmes éthiques en situation réelle ⚖️</h2>
-
-            <div style="margin-bottom: 30px; border-bottom: 1px dashed var(--border-color); padding-bottom: 20px;">
-                <h3>Suspicion de fraude de l'élève</h3>
-                <p><strong>Scénario :</strong> Un élève vous remet un exposé, mais vous soupçonnez l'usage d'une IA générative sans véritable travail personnel.</p>
-                <p><strong>Quelle est la réaction recommandée par le cadre ?</strong></p>
-                <button onclick="showFeedback('f1a','✔ <strong>Excellente réponse !</strong><br>Le cadre préconise d\'engager un <strong>dialogue pédagogique</strong> pour vérifier l\'appropriation du contenu. Si l\'IA a été utilisée sans autorisation et sans travail personnel, c\'est une fraude. Proposez-lui de refaire le travail en montrant son raisonnement (p.10 du cadre).',true)">Engager un dialogue pédagogique et demander la vérification des sources</button>
-                <button onclick="showFeedback('f1a','✘ <strong>Attention, ce n\'est pas conforme !</strong><br>Sanctionner sans dialogue rate une opportunité d\'apprentissage et ne respecte pas le principe de bienveillance. Le cadre privilégie l\'adaptation de l\'évaluation et le dialogue.',false)">Sanctionner immédiatement par un zéro pour fraude</button>
-                <button onclick="showFeedback('f1a','✘ <strong>Attention, ce n\'est pas conforme !</strong><br>Accepter le travail sans vérification encourage la fraude et nuit aux apprentissages. Même si le texte est bon, il faut s\'assurer que l\'apprentissage a eu lieu.',false)">Accepter le travail et considérer que l'élève a été efficace</button>
-                <div id="f1a" class="feedback"></div>
-            </div>
-
-            <div>
-                <h3>Utilisation de l'IA par un enseignant</h3>
-                <p><strong>Scénario :</strong> Votre collègue vous montre ChatGPT en train de rédiger ses appréciations de bulletin : <em>"Ça me fait gagner un temps fou !"</em></p>
-                <p><strong>Quelle recommandation du cadre devez-vous lui rappeler ?</strong></p>
-                <button onclick="showFeedback('f1b','✔ <strong>Exact !</strong> L\'IA peut assister à la rédaction (inspiration, correction grammaticale) mais ne peut remplacer le <strong>jugement professionnel</strong>. Les appréciations finales doivent être personnalisées et validées humainement, conformément au principe de <strong>Supervision Humaine</strong> (p.9).',true)">Rappeler l'importance de la supervision humaine et du jugement professionnel</button>
-                <button onclick="showFeedback('f1b','✘ <strong>Attention au manque de nuance !</strong><br>Interdire l\'IA totalement va à l\'encontre du cadre qui encourage son usage encadré. Le problème est le remplacement intégral du jugement.',false)">Lui dire d'arrêter immédiatement toute utilisation d'outil IA en tant que professionnel</button>
-                <button onclick="showFeedback('f1b','✘ <strong>Risqué !</strong><br>Adopter cette méthode est contraire au principe de Responsabilité Professionnelle. Toute décision pédagogique (comme une appréciation) doit être validée et personnalisée par l\'enseignant.',false)">Adopter sa méthode car elle permet un gain de temps considérable</button>
-                <div id="f1b" class="feedback"></div>
-            </div>
-        </div>
-        
-        <div class="activity">
-            <h2>2. Protection des données (RGPD) 🔒</h2>
-            <p><strong>Situation :</strong> Vous voulez créer des exercices différenciés avec ChatGPT pour votre classe de 5e. <strong>Cochez TOUTES les données</strong> que vous pouvez légalement et éthiquement saisir dans une IA grand public :</p>
-            <div class="checkbox-group" style="margin: 20px 0;">
-                <label style="margin: 10px 0; padding: 15px; background: #fff; border-radius: 10px; cursor: pointer; border: 2px solid var(--border-color); transition: all 0.2s;">
-                    <input type="checkbox" id="d1" onchange="styleCheckbox(this)"> Des extraits de programmes officiels du cycle 4
-                </label>
-                <label style="margin: 10px 0; padding: 15px; background: #fff; border-radius: 10px; cursor: pointer; border: 2px solid var(--border-color); transition: all 0.2s;">
-                    <input type="checkbox" id="d2" onchange="styleCheckbox(this)"> Les prénoms de vos 3 élèves en difficulté pour personnaliser les exercices
-                </label>
-                <label style="margin: 10px 0; padding: 15px; background: #fff; border-radius: 10px; cursor: pointer; border: 2px solid var(--border-color); transition: all 0.2s;">
-                    <input type="checkbox" id="d3" onchange="styleCheckbox(this)"> Un texte du domaine public (Victor Hugo, par exemple)
-                </label>
-                <label style="margin: 10px 0; padding: 15px; background: #fff; border-radius: 10px; cursor: pointer; border: 2px solid var(--border-color); transition: all 0.2s;">
-                    <input type="checkbox" id="d4" onchange="styleCheckbox(this)"> Des statistiques anonymisées sur les résultats nationaux au DNB
-                </label>
-                <label style="margin: 10px 0; padding: 15px; background: #fff; border-radius: 10px; cursor: pointer; border: 2px solid var(--border-color); transition: all 0.2s;">
-                    <input type="checkbox" id="d5" onchange="styleCheckbox(this)"> Une copie d'élève scannée pour demander une correction automatique
-                </label>
-                <label style="margin: 10px 0; padding: 15px; background: #fff; border-radius: 10px; cursor: pointer; border: 2px solid var(--border-color); transition: all 0.2s;">
-                    <input type="checkbox" id="d6" onchange="styleCheckbox(this)"> Des ressources éducatives libres (Eduscol, Canopé)
-                </label>
-            </div>
-            <button onclick="validateData()" class="btn-primary">Valider mes choix</button>
-            <div id="f2" class="feedback"></div>
-        </div>
-
-        <div class="activity">
-            <h2>3. Associez principes et pratiques concrètes 🔗</h2>
-            <p><strong>Glissez chaque exemple vers le principe correspondant du cadre d'usage :</strong></p>
-            <div class="grid-2" style="margin: 30px 0;">
-                <div>
-                    <h3 style="color: var(--green-2); font-size: 1.25em; margin-top: 0; padding-bottom: 0;">📋 Principes à associer</h3>
-                    <div class="drop-zone" data-principle="frugalite">
-                        <strong>🌱 Frugalité numérique</strong>
-                        <div class="drop-content"></div>
-                    </div>
-                    <div class="drop-zone" data-principle="transparence">
-                        <strong>👁️ Transparence</strong>
-                        <div class="drop-content"></div>
-                    </div>
-                    <div class="drop-zone" data-principle="critique">
-                        <strong>🎯 Esprit critique</strong>
-                        <div class="drop-content"></div>
-                    </div>
-                    <div class="drop-zone" data-principle="pedagogie">
-                        <strong>👨‍🏫 Usage pédagogique progressif</strong>
-                        <div class="drop-content"></div>
-                    </div>
-                </div>
-                <div>
-                    <h3 style="color: var(--violet-1); font-size: 1.25em; margin-top: 0; padding-bottom: 0;">💡 Exemples pratiques (à glisser)</h3>
-                    <div id="examples">
-                        <div class="draggable-item" draggable="true" data-answer="frugalite" style="border-left: 5px solid var(--green-1);">
-                            Avant d'utiliser ChatGPT, je vérifie si une recherche Google ou Wikipédia suffit
-                        </div>
-                        <div class="draggable-item" draggable="true" data-answer="transparence" style="border-left: 5px solid var(--violet-1);">
-                            J'insère un symbole de coréalisation avec l'IA générative sur une fiche de cours
-                        </div>
-                        <div class="draggable-item" draggable="true" data-answer="critique" style="border-left: 5px solid var(--orange-1);">
-                            Je compare les réponses de l'IA avec des sources fiables avant de les utiliser
-                        </div>
-                        <div class="draggable-item" draggable="true" data-answer="pedagogie" style="border-left: 5px solid var(--blue-light);">
-                            En 4e j'initie mais élèves avec un parcours PIX.
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <button onclick="checkMatching()" class="btn-primary">Vérifier mes associations</button>
-            <div id="f3" class="feedback"></div>
-        </div>
-
-        <div class="activity">
-            <h2>4. Quiz Progressivité des usages 📈</h2>
-
-            <div style="margin-bottom: 30px;">
-                <p><strong>Principe de Progressivité.</strong> Associez chaque activité pédagogique au niveau approprié.</p>
-                <div style="font-weight: 700; color: var(--violet-2); display: grid; grid-template-columns: 3fr 1fr; gap: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; margin-bottom: 15px;">
-                    <span>Activité</span>
-                    <span>Niveau</span>
-                </div>
-                <div class="grid-2-progressivite">
-                    <label>1. Sensibilisation aux algorithmes (débranchée, sans manipulation d'outil génératif).</label>
-                    <select id="q4_a1" class="progressivity-select">
-                        <option value="">-- Choisir --</option>
-                        <option value="A">A = Avant la 4e</option>
-                        <option value="B">B = 4e - 3e</option>
-                        <option value="C">C = Lycée</option>
-                    </select>
-                </div>
-                <div class="grid-2-progressivite">
-                    <label>2. Analyse critique encadrée d'un texte IA (guide l'élève à identifier erreurs factuelles).</label>
-                    <select id="q4_a2" class="progressivity-select">
-                        <option value="">-- Choisir --</option>
-                        <option value="A">A = Avant la 4e</option>
-                        <option value="B">B = 4e - 3e</option>
-                        <option value="C">C = Lycée</option>
-                    </select>
-                </div>
-                <div class="grid-2-progressivite">
-                    <label>3. Projet de recherche autonome avec IA (exploration d'hypothèses, préparation d'exposé complexe).</label>
-                    <select id="q4_a3" class="progressivity-select">
-                        <option value="">-- Choisir --</option>
-                        <option value="A">A = Avant la 4e</option>
-                        <option value="B">B = 4e - 3e</option>
-                        <option value="C">C = Lycée</option>
-                    </select>
-                </div>
-                <div class="grid-2-progressivite">
-                    <label>4. Discussion sur les impacts environnementaux et éthiques (sans manipulation d'outil).</label>
-                    <select id="q4_a4" class="progressivity-select">
-                        <option value="">-- Choisir --</option>
-                        <option value="A">A = Avant la 4e</option>
-                        <option value="B">B = 4e - 3e</option>
-                        <option value="C">C = Lycée</option>
-                    </select>
-                </div>
-                <div class="grid-2-progressivite">
-                    <label>5. Atelier de rédaction de prompts efficaces pour co-créer des quiz de révision en classe.</label>
-                    <select id="q4_a5" class="progressivity-select">
-                        <option value="">-- Choisir --</option>
-                        <option value="A">A = Avant la 4e</option>
-                        <option value="B">B = 4e - 3e</option>
-                        <option value="C">C = Lycée</option>
-                    </select>
-                </div>
-                <button onclick="validateProgressivity()" class="btn-primary">Valider les associations</button>
-                <div id="f4a" class="feedback"></div>
-            </div>
-            
-            <hr style="border: 0; border-top: 1px dashed var(--border-color); margin: 30px 0;">
-
-            <div style="margin-bottom: 30px;">
-                <p><strong>Question :</strong> Un élève a rendu un devoir manifestement rédigé par ChatGPT. Que dit le cadre sur les outils de détection ?</p>
-                <button onclick="showFeedback('f4b','✘ Non, c\'est même déconseillé ! Ces logiciels manquent de fiabilité et peuvent faussement accuser des élèves (p.10).',false)">Vous devez utiliser un logiciel de détection</button>
-                <button onclick="showFeedback('f4b','✔ <strong>Correct !</strong> Le cadre précise : "en raison de leur manque de fiabilité, l\'utilisation des logiciels de détection de contenus générés par l\'IA n\'est pas recommandée" (p.10). Privilégiez le dialogue pédagogique.',true)">L'usage de ces logiciels n'est pas recommandé</button>
-                <button onclick="showFeedback('f4b','✘ Il faut agir ! Mais pas avec des outils de détection peu fiables. Le dialogue et l\'adaptation des évaluations sont préférables.',false)">Vous ne pouvez rien faire</button>
-                <div id="f4b" class="feedback"></div>
-            </div>
-
-            <div style="margin-bottom: 10px;">
-                <p><strong>Question :</strong> Concernant l'impact environnemental, que recommande le cadre ?</p>
-                <button onclick="showFeedback('f4c','✔ <strong>Excellent !</strong> Le principe de frugalité numérique (p.8) : "l\'IA ne doit être utilisée que si aucune autre solution moins coûteuse écologiquement ne répond de façon satisfaisante au besoin". Une requête IA est 10 fois plus énergivore qu\'une recherche Web (p.6).',true)">N'utiliser l'IA que si aucune solution plus écologique ne convient</button>
-                <button onclick="showFeedback('f4c','✘ L\'impact écologique est un enjeu majeur ! Le cadre insiste sur la frugalité numérique et la sensibilisation aux impacts environnementaux.',false)">L'impact environnemental n'est pas abordé</button>
-                <button onclick="showFeedback('f4c','✘ Pas tout à fait. Le cadre encourage la frugalité et la réflexion mais ne va pas jusqu\'à l\'interdiction totale.',false)">Interdire totalement l'IA</button>
-                <div id="f4c" class="feedback"></div>
-            </div>
-        </div>
-
-        <div class="activity">
-            <h2>5. Trouvez les intrus (Usages interdits/déconseillés) ❌</h2>
-            <p><strong>Parmi ces 6 usages, identifiez TOUS ceux qui sont interdits ou déconseillés par le cadre :</strong></p>
-            <div class="checkbox-group" style="margin: 20px 0;">
-                <label style="margin: 10px 0; padding: 15px; background: #fff; border-radius: 10px; cursor: pointer; border: 2px solid var(--border-color); transition: all 0.2s;">
-                    <input type="checkbox" id="u1" onchange="styleCheckbox(this)"> Utiliser ChatGPT pour générer un plan de cours, puis le vérifier et l'adapter
-                </label>
-                <label style="margin: 10px 0; padding: 15px; background: #fff; border-radius: 10px; cursor: pointer; border: 2px solid var(--border-color); transition: all 0.2s;">
-                    <input type="checkbox" id="u2" onchange="styleCheckbox(this)"> Demander aux élèves de 3e de créer un compte ChatGPT pour faire un exercice
-                </label>
-                <label style="margin: 10px 0; padding: 15px; background: #fff; border-radius: 10px; cursor: pointer; border: 2px solid var(--border-color); transition: all 0.2s;">
-                    <input type="checkbox" id="u3" onchange="styleCheckbox(this)"> Faire analyser un texte généré par IA en classe de 4e pour en discuter les biais
-                </label>
-                <label style="margin: 10px 0; padding: 15px; background: #fff; border-radius: 10px; cursor: pointer; border: 2px solid var(--border-color); transition: all 0.2s;">
-                    <input type="checkbox" id="u4" onchange="styleCheckbox(this)"> Saisir les notes et prénoms de vos élèves dans une IA pour générer des statistiques
-                </label>
-                <label style="margin: 10px 0; padding: 15px; background: #fff; border-radius: 10px; cursor: pointer; border: 2px solid var(--border-color); transition: all 0.2s;">
-                    <input type="checkbox" id="u5" onchange="styleCheckbox(this)"> Utiliser un logiciel de détection d'IA pour sanctionner un élève suspecté de triche
-                </label>
-                <label style="margin: 10px 0; padding: 15px; background: #fff; border-radius: 10px; cursor: pointer; border: 2px solid var(--border-color); transition: all 0.2s;">
-                    <input type="checkbox" id="u6" onchange="styleCheckbox(this)"> Laisser l'IA rédiger intégralement les appréciations du bulletin sans les relire
-                </label>
-            </div>
-            <button onclick="validateIntrus()" class="btn-primary">Valider mes réponses</button>
-            <div id="f5" class="feedback"></div>
-        </div>
-
-        <div class="activity">
-            <h2>6. Votre maîtrise du cadre (Auto-évaluation) ✨</h2>
-            <p>Positionnez les curseurs pour refléter votre niveau de confiance et de maîtrise sur chaque principe clé. Ce bilan générera des recommandations personnalisées.</p>
-
-            <div class="grid-2">
-                <div class="slider-container">
-                    <label>Vigilance sur les données (RGPD) <span id="val-data">50%</span></label>
-                    <input type="range" min="0" max="100" value="50" class="mastery-slider" data-principle="Vigilance sur les données" id="slider-data" oninput="updateSliderValue(this)">
-                </div>
-                <div class="slider-container">
-                    <label>Impact environnemental (Frugalité) <span id="val-impact">50%</span></label>
-                    <input type="range" min="0" max="100" value="50" class="mastery-slider" data-principle="Impact environnemental" id="slider-impact" oninput="updateSliderValue(this)">
-                </div>
-                <div class="slider-container">
-                    <label>Transparence <span id="val-transparency">50%</span></label>
-                    <input type="range" min="0" max="100" value="50" class="mastery-slider" data-principle="Transparence" id="slider-transparency" oninput="updateSliderValue(this)">
-                </div>
-                <div class="slider-container">
-                    <label>Esprit critique <span id="val-critique">50%</span></label>
-                    <input type="range" min="0" max="100" value="50" class="mastery-slider" data-principle="Esprit critique" id="slider-critique" oninput="updateSliderValue(this)">
-                </div>
-            </div>
-        </div>
-        
+    <!-- Activité : Protection des données -->
+    <div class="activity">
+      <h2>Protection des données</h2>
+      <p><strong>Situation :</strong> Vous voulez créer des exercices différenciés avec ChatGPT pour votre classe de 5e. <strong>Cochez TOUTES les données</strong> que vous pouvez légalement et éthiquement saisir dans une IA grand public :</p>
+      <div style="margin: 15px 0;">
+        <label>
+          <input type="checkbox" id="d1" onchange="styleCheckbox(this)"> Des extraits de programmes officiels du cycle 4
+        </label>
+        <label>
+          <input type="checkbox" id="d2" onchange="styleCheckbox(this)"> Les prénoms de vos 3 élèves en difficulté pour personnaliser les exercices
+        </label>
+        <label>
+          <input type="checkbox" id="d3" onchange="styleCheckbox(this)"> Un texte du domaine public (Victor Hugo, par exemple)
+        </label>
+        <label>
+          <input type="checkbox" id="d4" onchange="styleCheckbox(this)"> Des statistiques anonymisées sur les résultats nationaux au DNB
+        </label>
+        <label>
+          <input type="checkbox" id="d5" onchange="styleCheckbox(this)"> Une copie d'élève scannée pour demander une correction automatique
+        </label>
+        <label>
+          <input type="checkbox" id="d6" onchange="styleCheckbox(this)"> Des ressources éducatives libres (Eduscol, Canopé)
+        </label>
+      </div>
+      <button onclick="validateData()" class="btn-primary">Valider mes choix</button>
+      <div id="f2" class="feedback"></div>
     </div>
-    <script>
-        function showFeedback(id, message, isCorrect) {
-            const feedbackDiv = document.getElementById(id);
-            feedbackDiv.innerHTML = message;
-            feedbackDiv.className = 'feedback ' + (isCorrect ? 'correct' : 'incorrect');
-            feedbackDiv.style.display = 'block';
-        }
 
-        function styleCheckbox(checkbox) {
-            const label = checkbox.parentNode;
-            if (checkbox.checked) {
-                label.classList.add('checked-label');
-            } else {
-                label.classList.remove('checked-label');
-            }
-        }
+    <!-- Activité : Associez principes et pratiques -->
+    <div class="activity">
+      <h2>Associez principes et pratiques concrètes</h2>
+      <p><strong>Glissez chaque exemple vers le principe correspondant du cadre d'usage :</strong></p>
+      <div class="grid-2" style="margin: 20px 0;">
+        <div>
+          <h3 style="color: var(--green-1); font-size: 1.1em; margin-top: 0; border-bottom: none; padding-bottom: 0;">📋 Principes</h3>
+          <div class="drop-zone" data-principle="frugalite">
+            <strong>🌱 Frugalité numérique</strong>
+            <div class="drop-content"></div>
+          </div>
+          <div class="drop-zone" data-principle="transparence">
+            <strong>👁️ Transparence</strong>
+            <div class="drop-content"></div>
+          </div>
+          <div class="drop-zone" data-principle="critique">
+            <strong>🎯 Esprit critique</strong>
+            <div class="drop-content"></div>
+          </div>
+          <div class="drop-zone" data-principle="pedagogie">
+            <strong>👨‍🏫 Usage pédagogique progressif</strong>
+            <div class="drop-content"></div>
+          </div>
+        </div>
+        <div>
+          <h3 style="color: var(--violet-1); font-size: 1.1em; margin-top: 0; border-bottom: none; padding-bottom: 0;">💡 Exemples pratiques</h3>
+          <div id="examples">
+            <div class="draggable-item" draggable="true" data-answer="frugalite" style="border: 2px solid var(--green-1);">
+              Avant d'utiliser ChatGPT, je vérifie si une recherche Google ou Wikipédia suffit
+            </div>
+            <div class="draggable-item" draggable="true" data-answer="transparence" style="border: 2px solid var(--violet-1);">
+              J'insère un symbole de coréalisation avec l'IA générative sur une fiche de cours
+            </div>
+            <div class="draggable-item" draggable="true" data-answer="critique" style="border: 2px solid var(--orange-1);">
+              Je compare les réponses de l'IA avec des sources fiables avant de les utiliser
+            </div>
+            <div class="draggable-item" draggable="true" data-answer="pedagogie" style="border: 2px solid var(--teal);">
+              En 4e j'initie mes élèves avec un parcours PIX.
+            </div>
+          </div>
+        </div>
+      </div>
+      <button onclick="checkMatching()" class="btn-primary">Vérifier mes associations</button>
+      <div id="f3" class="feedback"></div>
+    </div>
 
-        function validateData() {
-            const correctAnswers = ['d1', 'd3', 'd4', 'd6'];
-            const allCheckboxes = ['d1', 'd2', 'd3', 'd4', 'd5', 'd6'];
-            let score = 0;
-            let totalCorrect = correctAnswers.length;
+    <!-- Activité : Quiz progressivité -->
+    <div class="activity">
+      <h2>Quiz progressivité des usages</h2>
 
-            allCheckboxes.forEach(id => {
-                const checkbox = document.getElementById(id);
-                const label = checkbox.parentNode;
-                const isChecked = checkbox.checked;
-                const isCorrectAnswer = correctAnswers.includes(id);
+      <!-- Question 1/3 -->
+      <div style="margin-bottom: 25px;">
+        <p><strong>Principe de Progressivité.</strong> Associez chaque activité pédagogique au niveau approprié.</p>
+        <div style="font-weight: 600; border-bottom: 2px solid var(--border-color); padding-bottom: 8px; margin-bottom: 15px;">
+          <span>Activité</span>
+        </div>
+        <div class="grid-2-progressivite">
+          <label>1. Sensibilisation aux algorithmes (débranchée, sans manipulation d'outil génératif).</label>
+          <select id="q4_a1" class="progressivity-select">
+            <option value="">-- Choisir --</option>
+            <option value="A">A = Avant la 4e</option>
+            <option value="B">B = 4e - 3e</option>
+            <option value="C">C = Lycée</option>
+          </select>
+        </div>
+        <div class="grid-2-progressivite">
+          <label>2. Analyse critique encadrée d'un texte IA (guide l'élève à identifier erreurs factuelles).</label>
+          <select id="q4_a2" class="progressivity-select">
+            <option value="">-- Choisir --</option>
+            <option value="A">A = Avant la 4e</option>
+            <option value="B">B = 4e - 3e</option>
+            <option value="C">C = Lycée</option>
+          </select>
+        </div>
+        <div class="grid-2-progressivite">
+          <label>3. Projet de recherche autonome avec IA (exploration d'hypothèses, préparation d'exposé complexe).</label>
+          <select id="q4_a3" class="progressivity-select">
+            <option value="">-- Choisir --</option>
+            <option value="A">A = Avant la 4e</option>
+            <option value="B">B = 4e - 3e</option>
+            <option value="C">C = Lycée</option>
+          </select>
+        </div>
+        <div class="grid-2-progressivite">
+          <label>4. Discussion sur les impacts environnementaux et éthiques (sans manipulation d'outil).</label>
+          <select id="q4_a4" class="progressivity-select">
+            <option value="">-- Choisir --</option>
+            <option value="A">A = Avant la 4e</option>
+            <option value="B">B = 4e - 3e</option>
+            <option value="C">C = Lycée</option>
+          </select>
+        </div>
+        <div class="grid-2-progressivite">
+          <label>5. Atelier de rédaction de prompts efficaces pour co-créer des quiz de révision en classe.</label>
+          <select id="q4_a5" class="progressivity-select">
+            <option value="">-- Choisir --</option>
+            <option value="A">A = Avant la 4e</option>
+            <option value="B">B = 4e - 3e</option>
+            <option value="C">C = Lycée</option>
+          </select>
+        </div>
+        <button onclick="validateProgressivity()" class="btn-primary">Valider les associations</button>
+        <div id="f4a" class="feedback"></div>
+      </div>
 
-                if (isChecked && isCorrectAnswer) {
-                    score++;
-                    label.style.backgroundColor = '#d1fae5'; // Correct
-                    label.style.borderColor = '#059669';
-                } else if (!isChecked && !isCorrectAnswer) {
-                    score++;
-                    label.style.backgroundColor = '#fff'; // Correctement non coché
-                    label.style.borderColor = '#e2e8f0';
-                } else if (isChecked && !isCorrectAnswer) {
-                    score--; // Pénalité pour cocher une mauvaise réponse
-                    label.style.backgroundColor = '#fef2f2'; // Incorrect coché
-                    label.style.borderColor = '#dc2626';
-                } else if (!isChecked && isCorrectAnswer) {
-                    label.style.backgroundColor = '#fef2f2'; // Manque une bonne réponse
-                    label.style.borderColor = '#dc2626';
-                }
-            });
+      <!-- Question 2/3 -->
+      <div style="margin-bottom: 25px;">
+        <p><strong>Question 2/3 :</strong> Un élève a rendu un devoir manifestement rédigé par ChatGPT. Que dit le cadre sur les outils de détection ?</p>
+        <button onclick="showFeedback('f4b', '✘ Non, c\'est même déconseillé ! Ces logiciels manquent de fiabilité et peuvent faussement accuser des élèves (p.10).', false)">Vous devez utiliser un logiciel de détection</button>
+        <button onclick="showFeedback('f4b', '✔ <strong>Correct !</strong> Le cadre précise : \"en raison de leur manque de fiabilité, l\'utilisation des logiciels de détection de contenus générés par l\'IA n\'est pas recommandée\" (p.10). Privilégiez le dialogue pédagogique.', true)">L'usage de ces logiciels n'est pas recommandé</button>
+        <button onclick="showFeedback('f4b', '✘ Il faut agir ! Mais pas avec des outils de détection peu fiables. Le dialogue et l\'adaptation des évaluations sont préférables.', false)">Vous ne pouvez rien faire</button>
+        <div id="f4b" class="feedback"></div>
+      </div>
 
-            const maxScore = totalCorrect; 
-            let message = '';
-            let isPerfect = score === maxScore;
+      <!-- Question 3/3 -->
+      <div style="margin-bottom: 25px;">
+        <p><strong>Question 3/3 :</strong> Concernant l'impact environnemental, que recommande le cadre ?</p>
+        <button onclick="showFeedback('f4c', '✔ <strong>Excellent !</strong> Le principe de frugalité numérique (p.8) : \"l\'IA ne doit être utilisée que si aucune autre solution moins coûteuse écologiquement ne répond de façon satisfaisante au besoin\". Une requête IA est 10 fois plus énergivore qu\'une recherche Web (p.6).', true)">N'utiliser l'IA que si aucune solution plus écologique ne convient</button>
+        <button onclick="showFeedback('f4c', '✘ L\'impact écologique est un enjeu majeur ! Le cadre insiste sur la frugalité numérique et la sensibilisation aux impacts environnementaux.', false)">L'impact environnemental n'est pas abordé</button>
+        <button onclick="showFeedback('f4c', '✘ Pas tout à fait. Le cadre encourage la frugalité et la réflexion mais ne va pas jusqu\'à l\'interdiction totale.', false)">Interdire totalement l'IA</button>
+        <div id="f4c" class="feedback"></div>
+      </div>
+    </div>
 
-            if (isPerfect) {
-                message = '✅ <strong>C\'est un sans faute !</strong><br>Seules les données non personnelles (programmes, textes publics, ressources académiques, statistiques anonymes) peuvent être saisies dans une IA grand public. Les données personnelles (prénoms, copies d\'élèves) sont strictement interdites (p.9 du cadre).';
-            } else if (score >= maxScore - 1) {
-                message = `⚠️ **Presque !** Vous avez ${score} points sur ${maxScore}. Rappelez-vous : **Les données personnelles (prénoms, copies) sont STRICTEMENT INTERDITES**. Les autres (programmes, textes publics) sont utilisables.`;
-            } else {
-                message = `❌ **Réponse à revoir.** Seules les données non personnelles et non sensibles (programmes, textes publics, ressources) peuvent être saisies. Les prénoms et copies d'élèves (données personnelles) sont interdits.`;
-            }
-            showFeedback('f2', message, isPerfect);
-        }
+    <!-- Activité : Trouvez les intrus -->
+    <div class="activity">
+      <h2>Trouvez les intrus</h2>
+      <p><strong>Parmi ces 6 usages, identifiez TOUS ceux qui sont interdits ou déconseillés par le cadre :</strong></p>
+      <div style="margin: 15px 0;">
+        <label>
+          <input type="checkbox" id="u1" onchange="styleCheckbox(this)"> Utiliser ChatGPT pour générer un plan de cours, puis le vérifier et l'adapter
+        </label>
+        <label>
+          <input type="checkbox" id="u2" onchange="styleCheckbox(this)"> Demander aux élèves de 3e de créer un compte ChatGPT pour faire un exercice
+        </label>
+        <label>
+          <input type="checkbox" id="u3" onchange="styleCheckbox(this)"> Faire analyser un texte généré par IA en classe de 4e pour en discuter les biais
+        </label>
+        <label>
+          <input type="checkbox" id="u4" onchange="styleCheckbox(this)"> Saisir les notes et prénoms de vos élèves dans une IA pour générer des statistiques
+        </label>
+        <label>
+          <input type="checkbox" id="u5" onchange="styleCheckbox(this)"> Utiliser un logiciel de détection d'IA pour sanctionner un élève suspecté de triche
+        </label>
+        <label>
+          <input type="checkbox" id="u6" onchange="styleCheckbox(this)"> Laisser l'IA rédiger intégralement les appréciations du bulletin sans les relire
+        </label>
+      </div>
+      <button onclick="validateIntrus()" class="btn-primary">Valider mes réponses</button>
+      <div id="f5" class="feedback"></div>
+    </div>
 
-        // Drag & Drop Functionality (Minimal implementation)
-        const draggables = document.querySelectorAll('.draggable-item');
-        const dropZones = document.querySelectorAll('.drop-zone');
+    <!-- Activité : Bilan -->
+    <div class="activity">
+      <h2>Votre maîtrise du cadre</h2>
+      <p>Positionnez les curseurs pour refléter votre niveau de confiance et de maîtrise sur chaque principe clé du cadre d'usage de l'IA, puis validez votre auto-évaluation.</p>
+      <div class="grid-2">
+        <div class="slider-container">
+          <label>Vigilance sur les données (RGPD) <span id="val-data">50%</span></label>
+          <input type="range" min="0" max="100" value="50" class="mastery-slider" data-principle="Vigilance sur les données" id="slider-data" oninput="updateSliderValue(this)">
+        </div>
+        <div class="slider-container">
+          <label>Impact environnemental (Frugalité) <span id="val-impact">50%</span></label>
+          <input type="range" min="0" max="100" value="50" class="mastery-slider" data-principle="Impact environnemental" id="slider-impact" oninput="updateSliderValue(this)">
+        </div>
+        <div class="slider-container">
+          <label>Transparence <span id="val-transparency">50%</span></label>
+          <input type="range" min="0" max="100" value="50" class="mastery-slider" data-principle="Transparence" id="slider-transparency" oninput="updateSliderValue(this)">
+        </div>
+        <div class="slider-container">
+          <label>Esprit critique <span id="val-critique">50%</span></label>
+          <input type="range" min="0" max="100" value="50" class="mastery-slider" data-principle="Esprit critique" id="slider-critique" oninput="updateSliderValue(this)">
+        </div>
+        <div class="slider-container">
+          <label>Supervision Humaine / Appréciations <span id="val-human">50%</span></label>
+          <input type="range" min="0" max="100" value="50" class="mastery-slider" data-principle="Supervision Humaine" id="slider-human" oninput="updateSliderValue(this)">
+        </div>
+        <div class="slider-container">
+          <label>Usage selon le niveau (Progressivité) <span id="val-level">50%</span></label>
+          <input type="range" min="0" max="100" value="50" class="mastery-slider" data-principle="Progressivité" id="slider-level" oninput="updateSliderValue(this)">
+        </div>
+      </div>
+      <button onclick="validateBilan()" class="btn-primary">Valider mon bilan</button>
+      <div id="results-container" style="display:none; margin-top: 20px;">
+        <div class="global-score-display">
+          Score global de maîtrise : <span id="global-score">50%</span>
+        </div>
+        <div id="mastery-level-description" style="text-align: center; font-style: italic; margin-bottom: 25px; font-weight: 500;">
+          En cours d'apprentissage
+        </div>
+        <div id="recommendations" class="recommendations">
+          <strong>Prochaines étapes recommandées :</strong>
+          <ul id="recommendation-list">
+            <li>Félicitations ! Vous maîtrisez bien les principes.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
 
-        draggables.forEach(draggable => {
-            draggable.addEventListener('dragstart', (e) => {
-                e.dataTransfer.setData('text/plain', draggable.dataset.answer);
-                setTimeout(() => draggable.classList.add('dragging'), 0);
-            });
-            draggable.addEventListener('dragend', () => {
-                draggable.classList.remove('dragging');
-            });
+    <!-- Synthèse -->
+    <div class="activity" style="background: linear-gradient(135deg, var(--green-1), var(--violet-2)); color: white; text-align: center; padding: 30px;">
+      <h2 style="color: white; margin-bottom: 20px;">🎓 Synthèse : Les 5 piliers à retenir</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; backdrop-filter: blur(10px);">
+          <strong>1. Protection des données</strong><br>Jamais de données personnelles dans une IA grand public
+        </div>
+        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; backdrop-filter: blur(10px);">
+          <strong>2. Supervision humaine</strong><br>L'IA assiste, ne remplace jamais votre expertise
+        </div>
+        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; backdrop-filter: blur(10px);">
+          <strong>3. Esprit critique</strong><br>Toujours vérifier et croiser les sources
+        </div>
+        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; backdrop-filter: blur(10px);">
+          <strong>4. Frugalité numérique</strong><br>Utiliser l'IA seulement si nécessaire
+        </div>
+        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; backdrop-filter: blur(10px);">
+          <strong>5. Progressivité</strong><br>Sensibilisation → Encadrement (4e) → Autonomie (lycée)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fonction pour afficher le feedback
+    function showFeedback(id, message, success) {
+      const f = document.getElementById(id);
+      f.innerHTML = message;
+      f.className = success ? "feedback correct" : "feedback incorrect";
+      f.style.display = 'block';
+      f.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Fonction pour styliser les checkbox
+    function styleCheckbox(checkbox) {
+      const label = checkbox.parentElement;
+      if (checkbox.checked) {
+        label.classList.add('checked-label');
+      } else {
+        label.classList.remove('checked-label');
+      }
+    }
+
+    // Validation des données (Défi 2)
+    function validateData() {
+      const d1 = document.getElementById('d1').checked;
+      const d2 = document.getElementById('d2').checked;
+      const d3 = document.getElementById('d3').checked;
+      const d4 = document.getElementById('d4').checked;
+      const d5 = document.getElementById('d5').checked;
+      const d6 = document.getElementById('d6').checked;
+
+      const correct = d1 && !d2 && d3 && d4 && !d5 && d6;
+
+      if (correct) {
+        showFeedback('f2',
+          '✔ <strong>Parfait !</strong> Vous avez identifié toutes les données autorisées :<br><br>' +
+          '✅ Programmes officiels, textes du domaine public, statistiques anonymisées, et ressources éducatives libres sont des données publiques ou anonymes.<br><br>' +
+          '❌ Les <strong>prénoms</strong> et la <strong>copie d\'élève scannée</strong> contiennent des données à caractère personnel (RGPD, p.8) : INTERDIT dans les IA grand public.',
+          true);
+      } else {
+        let errors = [];
+        if (!d1) errors.push('Les programmes officiels sont autorisés (donnée publique).');
+        if (d2) errors.push('Les prénoms sont des données personnelles : INTERDIT (RGPD).');
+        if (!d3) errors.push('Les œuvres du domaine public sont OK (pas de droits d\'auteur).');
+        if (!d4) errors.push('Les statistiques anonymisées sont OK.');
+        if (d5) errors.push('Une copie d\'élève contient des données personnelles : INTERDIT.');
+        if (!d6) errors.push('Les ressources éducatives libres sont OK (conçues pour le partage).');
+
+        showFeedback('f2',
+          '✘ <strong>Pas tout à fait...</strong> Voici les corrections à apporter :<br>' + errors.join('<br>') +
+          '<br><br><strong>Principe clé (p.8) :</strong> Aucune donnée confidentielle ou personnelle dans les IA grand public.',
+          false);
+      }
+    }
+
+    // Drag and Drop (Défi 3)
+    let draggedElement = null;
+    let associations = {};
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const draggables = document.querySelectorAll('.draggable-item');
+      const dropZones = document.querySelectorAll('.drop-zone');
+
+      draggables.forEach(item => {
+        item.addEventListener('dragstart', function(e) {
+          draggedElement = this;
+          this.style.opacity = '0.5';
         });
-
-        dropZones.forEach(zone => {
-            zone.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                zone.classList.add('active');
-            });
-            zone.addEventListener('dragleave', () => {
-                zone.classList.remove('active');
-            });
-            zone.addEventListener('drop', (e) => {
-                e.preventDefault();
-                zone.classList.remove('active');
-                const droppedAnswer = e.dataTransfer.getData('text/plain');
-                const correctPrinciple = zone.dataset.principle;
-                
-                // Remove any existing item in the drop content
-                const existingItem = zone.querySelector('.draggable-item');
-                if (existingItem) {
-                    document.getElementById('examples').appendChild(existingItem);
-                    existingItem.classList.remove('dropped');
-                }
-
-                // Move the item to the new zone
-                const item = document.querySelector(`.draggable-item[data-answer="${droppedAnswer}"]:not(.dropped)`);
-                if (item) {
-                    zone.querySelector('.drop-content').appendChild(item);
-                    item.classList.add('dropped');
-                }
-            });
+        item.addEventListener('dragend', function() {
+          this.style.opacity = '1';
         });
+      });
 
-        function checkMatching() {
-            let score = 0;
-            const total = 4;
-            let allCorrect = true;
+      dropZones.forEach(zone => {
+        zone.addEventListener('dragover', function(e) {
+          e.preventDefault();
+          this.style.background = '#dbeafe';
+          this.style.borderColor = 'var(--blue-light)';
+        });
+        zone.addEventListener('dragleave', function() {
+          this.style.background = 'var(--drop-zone-bg)';
+          this.style.borderColor = 'var(--border-color)';
+        });
+        zone.addEventListener('drop', function(e) {
+          e.preventDefault();
+          this.style.background = 'var(--drop-zone-bg)';
+          this.style.borderColor = 'var(--border-color)';
 
-            dropZones.forEach(zone => {
-                const item = zone.querySelector('.draggable-item');
-                if (item && item.dataset.answer === zone.dataset.principle) {
-                    score++;
-                    zone.style.borderColor = var(--green-1);
-                    zone.style.backgroundColor = '#d1fae5';
-                } else {
-                    allCorrect = false;
-                    zone.style.borderColor = '#dc2626';
-                    zone.style.backgroundColor = '#fef2f2';
-                }
-            });
+          if (draggedElement) {
+            const content = this.querySelector('.drop-content');
+            content.innerHTML = '';
+            const clone = draggedElement.cloneNode(true);
+            clone.style.margin = '10px 0 0 0';
+            clone.removeAttribute('draggable');
+            content.appendChild(clone);
 
-            let message = '';
-            if (score === total) {
-                message = '🏆 **Félicitations !** Toutes les associations sont correctes. Vous maîtrisez les principes fondamentaux du cadre.';
-            } else {
-                message = `⚠️ **Attention !** Vous avez ${score} associations correctes sur ${total}. Revoyez les principes et leurs applications concrètes.`;
-            }
+            associations[this.dataset.principle] = draggedElement.dataset.answer;
+          }
+        });
+      });
+    });
 
-            showFeedback('f3', message, score === total);
-            
-            if (score !== total) {
-                // Si incorrect, replacez les éléments dans la zone 'Exemples' pour qu'ils puissent réessayer
-                dropZones.forEach(zone => {
-                    const item = zone.querySelector('.draggable-item');
-                    if (item) {
-                        document.getElementById('examples').appendChild(item);
-                        item.classList.remove('dropped');
-                        zone.style.borderColor = var(--blue-light); // Reset border
-                        zone.style.backgroundColor = var(--drop-zone-bg); // Reset background
-                    }
-                });
-            }
+    function checkMatching() {
+      const correct = associations.frugalite === 'frugalite' &&
+                      associations.transparence === 'transparence' &&
+                      associations.critique === 'critique' &&
+                      associations.pedagogie === 'pedagogie';
+
+      if (Object.keys(associations).length !== 4) {
+        showFeedback('f3', '✘ <strong>Attention :</strong> Veuillez associer les 4 exemples aux 4 principes.', false);
+        return;
+      }
+
+      if (correct) {
+        showFeedback('f3',
+          '✔ <strong>Bravo, toutes les associations sont correctes !</strong><br><br>' +
+          '🌱 <strong>Frugalité numérique</strong> : privilégier des solutions moins énergivores (p.8)<br>' +
+          '👁️ <strong>Transparence</strong> : informer explicitement de l\'usage de l\'IA (p.9)<br>' +
+          '🎯 <strong>Esprit critique</strong> : toujours vérifier et croiser les sources (p.13)<br>' +
+          '👨‍🏫 <strong>Usage progressif</strong> : sensibilisation → encadrement → autonomie (p.9)',
+          true);
+      } else {
+        showFeedback('f3', '✘ <strong>Certaines associations ne sont pas correctes.</strong><br><br>Vérifiez que chaque pratique correspond au bon principe. (Ex. : Le co-développement d\'un cours est lié à la Transparence).', false);
+      }
+    }
+
+    // Validation de la progressivité (Défi 4)
+    function validateProgressivity() {
+      const q4_a1 = document.getElementById('q4_a1').value;
+      const q4_a2 = document.getElementById('q4_a2').value;
+      const q4_a3 = document.getElementById('q4_a3').value;
+      const q4_a4 = document.getElementById('q4_a4').value;
+      const q4_a5 = document.getElementById('q4_a5').value;
+
+      const correctAnswers = {
+        'q4_a1': 'A',
+        'q4_a2': 'B',
+        'q4_a3': 'C',
+        'q4_a4': 'A',
+        'q4_a5': 'B'
+      };
+
+      let correctCount = 0;
+      let incorrectDetails = '';
+      let allSelected = true;
+
+      for (const id in correctAnswers) {
+        const selectedValue = document.getElementById(id).value;
+        if (selectedValue === "") {
+          allSelected = false;
+          break;
         }
-
-        function validateProgressivity() {
-            const answers = {
-                'q4_a1': 'A', // Sensibilisation = Avant la 4e
-                'q4_a2': 'B', // Analyse critique encadrée = 4e - 3e
-                'q4_a3': 'C', // Projet autonome = Lycée
-                'q4_a4': 'B', // Discussion éthique (plus complexe) = 4e - 3e ou Lycée, mais B est souvent le début de la sensibilisation aux enjeux
-                'q4_a5': 'B'  // Rédaction de prompts pour co-créer des quiz = 4e - 3e (étape d'initiation pratique)
-            };
-            let score = 0;
-            const total = 5;
-
-            Object.keys(answers).forEach(id => {
-                const select = document.getElementById(id);
-                const isCorrect = select.value === answers[id];
-                select.style.borderColor = isCorrect ? var(--green-1) : '#dc2626';
-                if (isCorrect) {
-                    score++;
-                }
-            });
-
-            let message = '';
-            const isPerfect = score === total;
-
-            if (isPerfect) {
-                message = '🎉 **Parfait !** Vous avez une excellente compréhension de la progressivité des usages de l\'IA, en accord avec les recommandations. Le lycée est le lieu de l\'autonomie et des projets complexes.';
-            } else if (score >= 3) {
-                message = `💡 **Bien, mais quelques nuances !** Vous avez ${score} bonnes réponses sur ${total}. Pensez à l\'autonomie progressive : plus l\'usage est complexe (projet autonome), plus le niveau doit être élevé (Lycée).`;
-            } else {
-                message = `❌ **À revoir.** Les usages de l'IA doivent être progressifs : initiation et sensibilisation avant la 4e, analyse critique et co-création en 4e/3e, et autonomie complète au Lycée.`;
-            }
-
-            showFeedback('f4a', message, isPerfect);
+        if (selectedValue === correctAnswers[id]) {
+          correctCount++;
+        } else {
+          incorrectDetails += `<li>Activité ${id.slice(-1)} : Vous avez choisi <strong>${selectedValue}</strong>, mais la réponse attendue est **${correctAnswers[id]}**.</li>`;
         }
+      }
 
-        function validateIntrus() {
-            const intrus = ['u2', 'u4', 'u5', 'u6']; // Réponses correctes (ceux qui sont déconseillés/interdits)
-            const allCheckboxes = ['u1', 'u2', 'u3', 'u4', 'u5', 'u6'];
-            let score = 0;
-            let totalIntrus = intrus.length;
+      if (!allSelected) {
+        showFeedback('f4a', '✘ **Veuillez choisir une option pour chaque activité** afin de valider l\'exercice.', false);
+        return;
+      }
 
-            allCheckboxes.forEach(id => {
-                const checkbox = document.getElementById(id);
-                const label = checkbox.parentNode;
-                const isChecked = checkbox.checked;
-                const isIntrus = intrus.includes(id);
+      if (correctCount === 5) {
+        showFeedback('f4a',
+          '✔ **Félicitations !** Vous maîtrisez le principe de **Progressivité** (p.9 du cadre) :<br><br>' +
+          '**A (Avant 4e) :** Sensibilisation théorique et éthique, sans manipulation d\'outil génératif par les élèves (Act. 1 & 4).<br>' +
+          '**B (4e-3e) :** Utilisation encadrée pour la critique, la co-création de contenus, ou l\'aide à la structure (Act. 2 & 5).<br>' +
+          '**C (Lycée) :** Usage autonome et réflexif dans le cadre de projets complexes (recherche, dissertation) (Act. 3).',
+          true);
+      } else {
+        showFeedback('f4a',
+          `✘ **${correctCount}/5 associations correctes.** Voici les corrections :<br><ul>${incorrectDetails}</ul>` +
+          '<br>**Rappel :** Le passage à l\'**utilisation concrète** de l\'IA par l\'élève (B et C) ne se fait qu\'après la phase de **sensibilisation** (A).',
+          false);
+      }
+    }
 
-                label.style.backgroundColor = '#fff'; // Reset
-                label.style.borderColor = '#e2e8f0'; // Reset
+    // Validation des intrus (Défi 5)
+    function validateIntrus() {
+      const u1 = document.getElementById('u1').checked;
+      const u2 = document.getElementById('u2').checked;
+      const u3 = document.getElementById('u3').checked;
+      const u4 = document.getElementById('u4').checked;
+      const u5 = document.getElementById('u5').checked;
+      const u6 = document.getElementById('u6').checked;
 
-                if (isChecked && isIntrus) {
-                    score++; // Coché et c'est un intrus (correct)
-                    label.style.backgroundColor = '#fef2f2'; // Rouge pour un intrus coché
-                    label.style.borderColor = '#dc2626';
-                } else if (!isChecked && !isIntrus) {
-                    score++; // Non coché et ce n'est pas un intrus (correct)
-                    label.style.backgroundColor = '#d1fae5'; // Vert pour un non-intrus non coché
-                    label.style.borderColor = '#059669';
-                } else {
-                    // C'est une erreur de validation
-                    if (isChecked && !isIntrus) {
-                         label.style.backgroundColor = '#fef2f2'; // Coché et ce n'est pas un intrus (erreur)
-                         label.style.borderColor = '#dc2626';
-                    } else if (!isChecked && isIntrus) {
-                        label.style.backgroundColor = '#fef2f2'; // Non coché et c'est un intrus (erreur)
-                        label.style.borderColor = '#dc2626';
-                    }
-                    score--;
-                }
-            });
+      const correct = !u1 && u2 && !u3 && u4 && u5 && u6;
 
-            const maxScore = totalIntrus + (allCheckboxes.length - totalIntrus);
-            const finalScore = score;
-            let message = '';
-            let isPerfect = finalScore === maxScore;
+      if (correct) {
+        showFeedback('f5',
+          '✔ <strong>Parfait ! Vous avez identifié tous les usages problématiques :</strong><br><br>' +
+          '❌ <strong>Créer un compte ChatGPT</strong> : Interdit ! (p.8)<br>' +
+          '❌ <strong>Saisir notes et prénoms</strong> : Violation du RGPD ! (p.8)<br>' +
+          '❌ <strong>Logiciels de détection</strong> : Déconseillé car peu fiables (p.10)<br>' +
+          '❌ <strong>Appréciations 100% IA</strong> : Violation de la supervision humaine. (p.9)<br><br>' +
+          '✅ Les autres usages (u1, u3) sont autorisés avec vérification et encadrement.',
+          true);
+      } else {
+        let feedback = '✘ <strong>Revoyez vos choix !</strong> Les usages interdits ou déconseillés sont :<br><ul>';
+        if (!u2) feedback += '<li>❌ Demander de créer un compte (INTERDIT)</li>';
+        if (!u4) feedback += '<li>❌ Saisir des données personnelles (INTERDIT)</li>';
+        if (!u5) feedback += '<li>❌ Utiliser des logiciels de détection (DÉCONSEILLÉ)</li>';
+        if (!u6) feedback += '<li>❌ Déléguer intégralement les appréciations (INTERDIT)</li>';
+        if (u1) feedback += '<li>✅ Utiliser l\'IA pour un plan puis l\'adapter est AUTORISÉ.</li>';
+        if (u3) feedback += '<li>✅ Faire analyser un texte IA pour discuter des biais est AUTORISÉ.</li>';
 
-            if (isPerfect) {
-                message = '👑 **Maîtrise parfaite !** Vous avez identifié tous les usages interdits ou fortement déconseillés (données personnelles, sanction par détection, absence de jugement humain, création de compte pour les moins de 15 ans).';
-            } else if (finalScore >= maxScore - 2) {
-                message = `🤔 **En bonne voie.** Vous avez ${finalScore} points sur ${maxScore}. Vérifiez les usages liés au RGPD et au jugement professionnel.`;
-            } else {
-                message = `❌ **Réponses à revoir.** Le cadre interdit/déconseille l'utilisation de données personnelles d'élèves, les outils de détection, le remplacement total du jugement enseignant, et la création de compte sous 15 ans.`;
-            }
+        feedback += '</ul><br>Assurez-vous d\'avoir coché uniquement les 4 usages problématiques.';
+        showFeedback('f5', feedback, false);
+      }
+    }
 
-            showFeedback('f5', message, isPerfect);
-        }
+    // Bilan de maîtrise (Défi 6)
+    function updateSliderValue(slider) {
+      document.getElementById(`val-${slider.id.split('-')[1]}`).textContent = `${slider.value}%`;
+      document.getElementById('results-container').style.display = 'none';
+    }
 
-        function updateSliderValue(slider) {
-            document.getElementById(`val-${slider.id.split('-')[1]}`).textContent = slider.value + '%';
-        }
-    </script>
+    function validateBilan() {
+      const sliders = document.querySelectorAll('.mastery-slider');
+      let totalScore = 0;
+      let principles = [];
+
+      sliders.forEach(slider => {
+        const value = parseInt(slider.value);
+        totalScore += value;
+        principles.push({
+          name: slider.dataset.principle,
+          score: value,
+          id: slider.id
+        });
+      });
+
+      const globalScore = Math.round(totalScore / sliders.length);
+      document.getElementById('global-score').textContent = `${globalScore}%`;
+
+      const descElement = document.getElementById('mastery-level-description');
+      if (globalScore < 40) {
+        descElement.textContent = "Initiation en cours. Une relecture approfondie du cadre est nécessaire pour éviter des erreurs critiques.";
+        descElement.style.color = 'var(--red-trap)';
+      } else if (globalScore < 65) {
+        descElement.textContent = "En cours d'apprentissage. Des points de vigilance précis sont à renforcer.";
+        descElement.style.color = 'var(--orange-1)';
+      } else if (globalScore < 85) {
+        descElement.textContent = "Bonne maîtrise. Vous appliquez les principes, mais assurez-vous de l'excellence sur les points les plus sensibles.";
+        descElement.style.color = 'var(--teal)';
+      } else {
+        descElement.textContent = "Excellente maîtrise ! Vous êtes un ambassadeur éclairé du cadre d'usage de l'IA.";
+        descElement.style.color = 'var(--green-2)';
+      }
+
+      const recommendationList = document.getElementById('recommendation-list');
+      recommendationList.innerHTML = '';
+
+      const lowScoringPrinciples = principles
+        .filter(p => p.score < 80)
+        .sort((a, b) => a.score - b.score);
+
+      if (lowScoringPrinciples.length === 0) {
+        recommendationList.innerHTML = '<li>Félicitations ! Votre auto-évaluation montre une **excellente maîtrise de tous les principes**. Vous respectez l\'impératif de l\'excellence systémique du cadre.</li>';
+      } else {
+        recommendationList.innerHTML += `<li>**Raisonnement :** L\'écosystème IA est un système, un seul curseur faible peut annuler les gains des autres. Visez l\'excellence (80% minimum) pour sécuriser vos pratiques.</li>`;
+
+        lowScoringPrinciples.slice(0, 3).forEach(p => {
+          let advice = '';
+          switch (p.id) {
+            case 'slider-data':
+              advice = `**Vigilance sur les données (RGPD) :** Un score bas expose à la violation du RGPD. Rappelez-vous : il est **strictement interdit** de saisir des données personnelles d\' élèves (noms, notes, copies) dans les IA grand public (p.8 du cadre).`;
+              break;
+            case 'slider-impact':
+              advice = `**Impact environnemental (Frugalité) :** Un score faible indique un risque de non-frugalité. **L\'IA est 10x plus énergivore qu\'une recherche web.** N\'utilisez l\'IA que si une solution moins coûteuse (papier, recherche classique) ne suffit pas (p.8).`;
+              break;
+            case 'slider-transparency':
+              advice = `**Transparence :** Un score faible signifie un risque de méfiance. Vous devez **TOUJOURS** informer explicitement les élèves et les parents de l\'usage de l\'IA pour la conception de supports (p.9).`;
+              break;
+            case 'slider-critique':
+              advice = `**Esprit critique :** L\'IA "hallucine". Un score faible indique un risque de propagation d\'erreurs ou de biais. Il est impératif de **former les élèves** à la vérification systématique des sources de l\'IA (p.13).`;
+              break;
+            case 'slider-human':
+              advice = `**Supervision Humaine :** C\'est la ligne rouge. L\'IA peut assister, mais elle ne doit ** JAMAIS** se substituer au jugement professionnel dans la prise de décision finale (ex: notes, appréciations de bulletin) (p.9).`;
+              break;
+            case 'slider-level':
+              advice = `**Progressivité :** Un score faible pourrait entraîner un usage non adapté. L\'usage en classe n\'est autorisé de manière encadrée qu\'à partir de la **4e**. Au primaire, l\'activité doit se limiter à la sensibilisation (p.9).`;
+              break;
+            default:
+              advice = `Domaine à revoir : ${p.name}.`;
+          }
+          recommendationList.innerHTML += `<li>${advice}</li>`;
+        });
+      }
+
+      const resultsContainer = document.getElementById('results-container');
+      resultsContainer.style.display = 'block';
+      resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function initializeBilan() {
+      const sliders = document.querySelectorAll('.mastery-slider');
+      sliders.forEach(slider => {
+        updateSliderValue(slider);
+      });
+      document.getElementById('results-container').style.display = 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', initializeBilan);
+  </script>
 </body>
 </html>
+
