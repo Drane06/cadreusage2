@@ -762,21 +762,21 @@
       }
 
       if (!allSelected) {
-        showFeedback('f4a', '✘ Veuillez choisir une option pour chaque activité afin de valider l\'exercice.', false);
+        showFeedback('f4a', '✘ **Veuillez choisir une option pour chaque activité** afin de valider l\'exercice.', false);
         return;
       }
 
       if (correctCount === 5) {
         showFeedback('f4a',
-          '✔ Félicitations ! Vous maîtrisez le principe de Progressivité (p.9 du cadre) :<br><br>' +
-          'A (Avant 4e) : Sensibilisation théorique et éthique, sans manipulation d\'outil génératif par les élèves (Act. 1 & 4).<br>' +
-          'B (4e-3e) : Utilisation encadrée pour la critique, la co-création de contenus, ou l\'aide à la structure (Act. 2 & 5).<br>' +
-          'C (Lycée) : Usage autonome et réflexif dans le cadre de projets complexes (recherche, dissertation) (Act. 3).',
+          '✔ **Félicitations !** Vous maîtrisez le principe de **Progressivité** (p.9 du cadre) :<br><br>' +
+          '**A (Avant 4e) :** Sensibilisation théorique et éthique, sans manipulation d\'outil génératif par les élèves (Act. 1 & 4).<br>' +
+          '**B (4e-3e) :** Utilisation encadrée pour la critique, la co-création de contenus, ou l\'aide à la structure (Act. 2 & 5).<br>' +
+          '**C (Lycée) :** Usage autonome et réflexif dans le cadre de projets complexes (recherche, dissertation) (Act. 3).',
           true);
       } else {
         showFeedback('f4a',
-          `✘ **${correctCount}/5 associations correctes. Voici les corrections :<br><ul>${incorrectDetails}</ul>` +
-          '<br>Rappel : Le passage à l'utilisation concrète de l\'IA par l\'élève (B et C) ne se fait qu\'après la phase de sensibilisation (A).',
+          `✘ **${correctCount}/5 associations correctes.** Voici les corrections :<br><ul>${incorrectDetails}</ul>` +
+          '<br>**Rappel :** Le passage à l\'**utilisation concrète** de l\'IA par l\'élève (B et C) ne se fait qu\'après la phase de **sensibilisation** (A).',
           false);
       }
     }
@@ -862,30 +862,30 @@
         .sort((a, b) => a.score - b.score);
 
       if (lowScoringPrinciples.length === 0) {
-        recommendationList.innerHTML = '<li>Félicitations ! Votre auto-évaluation montre une excellente maîtrise de tous les principes. Vous respectez l\'impératif de l\'excellence systémique du cadre.</li>';
+        recommendationList.innerHTML = '<li>Félicitations ! Votre auto-évaluation montre une **excellente maîtrise de tous les principes**. Vous respectez l\'impératif de l\'excellence systémique du cadre.</li>';
       } else {
-        recommendationList.innerHTML += `<li>Raisonnement : L\'écosystème IA est un système, un seul curseur faible peut annuler les gains des autres. Visez l\'excellence (80% minimum) pour sécuriser vos pratiques.</li>`;
+        recommendationList.innerHTML += `<li>**Raisonnement :** L\'écosystème IA est un système, un seul curseur faible peut annuler les gains des autres. Visez l\'excellence (80% minimum) pour sécuriser vos pratiques.</li>`;
 
         lowScoringPrinciples.slice(0, 3).forEach(p => {
           let advice = '';
           switch (p.id) {
             case 'slider-data':
-              advice = `Vigilance sur les données (RGPD) : Un score bas expose à la violation du RGPD. Rappelez-vous : il est strictement interdit de saisir des données personnelles d\' élèves (noms, notes, copies) dans les IA grand public (p.8 du cadre).`;
+              advice = `**Vigilance sur les données (RGPD) :** Un score bas expose à la violation du RGPD. Rappelez-vous : il est **strictement interdit** de saisir des données personnelles d\' élèves (noms, notes, copies) dans les IA grand public (p.8 du cadre).`;
               break;
             case 'slider-impact':
-              advice = `Impact environnemental (Frugalité) : Un score faible indique un risque de non-frugalité. L\'IA est 10x plus énergivore qu\'une recherche web. N\'utilisez l\'IA que si une solution moins coûteuse (papier, recherche classique) ne suffit pas (p.8).`;
+              advice = `**Impact environnemental (Frugalité) :** Un score faible indique un risque de non-frugalité. **L\'IA est 10x plus énergivore qu\'une recherche web.** N\'utilisez l\'IA que si une solution moins coûteuse (papier, recherche classique) ne suffit pas (p.8).`;
               break;
             case 'slider-transparency':
-              advice = `Transparence : Un score faible signifie un risque de méfiance. Vous devez TOUJOURS informer explicitement les élèves et les parents de l\'usage de l\'IA pour la conception de supports (p.9).`;
+              advice = `**Transparence :** Un score faible signifie un risque de méfiance. Vous devez **TOUJOURS** informer explicitement les élèves et les parents de l\'usage de l\'IA pour la conception de supports (p.9).`;
               break;
             case 'slider-critique':
-              advice = `Esprit critique : L\'IA "hallucine". Un score faible indique un risque de propagation d\'erreurs ou de biais. Il est impératif de former les élèves à la vérification systématique des sources de l\'IA (p.13).`;
+              advice = `**Esprit critique :** L\'IA "hallucine". Un score faible indique un risque de propagation d\'erreurs ou de biais. Il est impératif de **former les élèves** à la vérification systématique des sources de l\'IA (p.13).`;
               break;
             case 'slider-human':
-              advice = `Supervision Humaine : C\'est la ligne rouge. L\'IA peut assister, mais elle ne doit  JAMAIS se substituer au jugement professionnel dans la prise de décision finale (ex: notes, appréciations de bulletin) (p.9).`;
+              advice = `**Supervision Humaine :** C\'est la ligne rouge. L\'IA peut assister, mais elle ne doit ** JAMAIS** se substituer au jugement professionnel dans la prise de décision finale (ex: notes, appréciations de bulletin) (p.9).`;
               break;
             case 'slider-level':
-              advice = `Progressivité : Un score faible pourrait entraîner un usage non adapté. L\'usage en classe n\'est autorisé de manière encadrée qu\'à partir de la 4e. Au primaire, l\'activité doit se limiter à la sensibilisation (p.9).`;
+              advice = `**Progressivité :** Un score faible pourrait entraîner un usage non adapté. L\'usage en classe n\'est autorisé de manière encadrée qu\'à partir de la **4e**. Au primaire, l\'activité doit se limiter à la sensibilisation (p.9).`;
               break;
             default:
               advice = `Domaine à revoir : ${p.name}.`;
@@ -911,4 +911,3 @@
   </script>
 </body>
 </html>
-
