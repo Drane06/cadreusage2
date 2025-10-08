@@ -26,8 +26,8 @@
         * { box-sizing: border-box; }
         body {
             font-family: 'Inter', sans-serif;
-            /* Dégradé de fond plus subtil et élégant */
-            background: linear-gradient(135deg, #eef2f3 0%, #8e9eab 100%);
+            /* CORRECTION : Dégradé de fond vert rétabli */
+            background: linear-gradient(135deg, #a7f3d0 0%, #10b981 100%); /* Vert clair vers un vert plus profond */
             padding: 40px 20px; 
             min-height: 100vh; 
             margin: 0;
@@ -248,8 +248,28 @@
             color: var(--violet-2);
         }
         .slider-container input[type="range"] {
-            /* Styles personnalisés pour le range input */
-            /* ... (utilisent les variables CSS pour la cohérence) ... */
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 10px;
+            background: #e0e7ff; /* Bleu clair pour la barre */
+            border-radius: 5px;
+            outline: none;
+            margin-top: 5px;
+        }
+        .slider-container input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--violet-1);
+            cursor: pointer;
+            transition: background 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .slider-container input[type="range"]::-webkit-slider-thumb:hover {
+            background: var(--violet-2);
         }
 
         .global-score-display {
@@ -571,329 +591,316 @@
                 <div class="global-score-display">
                     Score global de maîtrise : <span id="global-score">50%</span>
                 </div>
-                <div id="mastery-level-description" style="text-align: center; font-style: italic; margin-bottom: 25px; font-weight: 600; color: var(--green-2);">
-                    En cours d'apprentissage
+                <div id="mastery-level-message" class="recommendations"></div>
+                <div id="recommendations-list" class="recommendations"></div>
+            </div>
+        </div>
+
+        <div class="synthesis activity">
+            <h2>Synthèse finale : Les 3 règles d'or de l'IA</h2>
+            <div class="grid-2">
+                <div>
+                    <strong>1. Responsabilité Humaine</strong>
+                    <p>L'IA est un outil d'assistance, non de substitution. Le jugement professionnel et la décision finale vous appartiennent toujours.</p>
                 </div>
-                <div id="recommendations" class="recommendations">
-                    <strong>Prochaines étapes recommandées :</strong>
-                    <ul id="recommendation-list">
-                        <li>Félicitations ! Vous maîtrisez bien les principes.</li>
-                    </ul>
+                <div>
+                    <strong>2. Confidentialité & RGPD</strong>
+                    <p>Ne jamais soumettre de données personnelles identifiantes (nom, prénom d'élève, notes individuelles) à un outil IA grand public.</p>
+                </div>
+                <div>
+                    <strong>3. Transparence & Critique</strong>
+                    <p>Évaluez systématiquement la source, le biais et la véracité des informations générées. Formez les élèves à cette vigilance.</p>
                 </div>
             </div>
         </div>
-        
-        <div class="activity synthesis">
-            <h2>🎓 Synthèse : Les 5 piliers à retenir</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 30px;">
-                <div style="border: 2px solid white;">
-                    <strong>1. Protection des données</strong><br>Jamais de données personnelles dans une IA grand public
-                </div>
-                <div style="border: 2px solid white;">
-                    <strong>2. Supervision humaine</strong><br>L'IA assiste, ne remplace jamais votre expertise
-                </div>
-                <div style="border: 2px solid white;">
-                    <strong>3. Esprit critique</strong><br>Toujours vérifier et croiser les sources
-                </div>
-                <div style="border: 2px solid white;">
-                    <strong>4. Frugalité numérique</strong><br>Utiliser l'IA seulement si nécessaire
-                </div>
-                <div style="border: 2px solid white;">
-                    <strong>5. Progressivité</strong><br>Sensibilisation → Encadrement (4e) → Autonomie (lycée)
-                </div>
-            </div>
-        </div>
+
     </div>
-    
+
     <script>
-        // Affiche le feedback pour une question donnée
-        function showFeedback(id, message, success){
-            const f = document.getElementById(id);
-            f.innerHTML = message;
-            // Réinitialise la classe pour s'assurer que l'animation est rejouée
-            f.className = 'feedback ' + (success ? 'correct' : 'incorrect');
-            f.style.display = 'block';
-            f.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        // --- Fonctions utilitaires ---
+        function showFeedback(id, message, isCorrect) {
+            const feedbackElement = document.getElementById(id);
+            feedbackElement.innerHTML = message;
+            feedbackElement.className = 'feedback ' + (isCorrect ? 'correct' : 'incorrect');
+            feedbackElement.style.display = 'block';
         }
 
-        // Gère le style visuel de la checkbox au clic
         function styleCheckbox(checkbox) {
-            const label = checkbox.parentElement;
-            if(checkbox.checked) {
+            const label = checkbox.closest('label');
+            if (checkbox.checked) {
                 label.classList.add('checked-label');
             } else {
                 label.classList.remove('checked-label');
             }
         }
 
-        // Défi 2 : Protection des données (Checkboxes)
+        // --- Défi 2: Validation des données (RGPD) ---
         function validateData() {
-            const d1 = document.getElementById('d1').checked;
-            const d2 = document.getElementById('d2').checked;
-            const d3 = document.getElementById('d3').checked;
-            const d4 = document.getElementById('d4').checked;
-            const d5 = document.getElementById('d5').checked;
-            const d6 = document.getElementById('d6').checked;
-            
-            // Correct: d1, d3, d4, d6 cochés. d2, d5 non cochés.
-            const correct = d1 && !d2 && d3 && d4 && !d5 && d6;
-            
-            if(correct) {
-                showFeedback('f2',
-                    '✔ <strong>Parfait !</strong> Vous avez identifié toutes les données autorisées :<br><br>' +
-                    '✅ Programmes officiels, textes du domaine public, statistiques anonymisées, et ressources éducatives libres sont des données publiques ou anonymes.<br><br>' +
-                    '❌ Les <strong>prénoms</strong> et la <strong>copie d\'élève scannée</strong> contiennent des données à caractère personnel (RGPD, p.8) : INTERDIT dans les IA grand public.',
-                    true);
+            const correctIds = ['d1', 'd3', 'd4', 'd6'];
+            const incorrectIds = ['d2', 'd5'];
+            let correctCount = 0;
+            let totalCorrect = correctIds.length;
+            let allCorrect = true;
+
+            // Check correct answers
+            correctIds.forEach(id => {
+                const checkbox = document.getElementById(id);
+                if (checkbox.checked) {
+                    correctCount++;
+                } else {
+                    allCorrect = false; // Manque une bonne réponse
+                }
+            });
+
+            // Check incorrect answers (intrusions)
+            incorrectIds.forEach(id => {
+                const checkbox = document.getElementById(id);
+                if (checkbox.checked) {
+                    allCorrect = false; // A coché une mauvaise réponse
+                }
+            });
+
+            const feedbackId = 'f2';
+            const feedbackElement = document.getElementById(feedbackId);
+
+            if (allCorrect) {
+                showFeedback(feedbackId, `🎉 **Félicitations !** Toutes les données non-nominatives et/ou du domaine public peuvent être utilisées. Celles qui identifient un élève (${incorrectIds.join(', ')}) sont formellement interdites.`, true);
             } else {
-                let errors = [];
-                if(!d1) errors.push('— Erreur : Les programmes officiels sont autorisés (donnée publique).');
-                if(d2) errors.push('— Erreur : Les prénoms sont des données personnelles : INTERDIT (RGPD).');
-                if(!d3) errors.push('— Erreur : Les œuvres du domaine public sont OK.');
-                if(!d4) errors.push('— Erreur : Les statistiques anonymisées sont OK.');
-                if(d5) errors.push('— Erreur : Une copie d\'élève contient des données personnelles : INTERDIT.');
-                if(!d6) errors.push('— Erreur : Les ressources éducatives libres sont OK.');
+                let message = `❌ **Réponse incorrecte.** Vous devez cocher uniquement les données qui ne sont pas personnelles (RGPD) ou qui ne sont pas des documents de travail personnels (copies d' élèves).`;
                 
-                showFeedback('f2',
-                    '✘ <strong>Pas tout à fait...</strong> Voici les corrections à apporter :<br>' + errors.join('<br>') +
-                    '<br><br><strong>Principe clé (p.8) :</strong> Aucune donnée confidentielle ou personnelle dans les IA grand public.',
-                    false);
+                if (document.getElementById('d2').checked || document.getElementById('d5').checked) {
+                    message += `<br>👉 **Rappel RGPD :** Ne jamais saisir les **prénoms** d'élèves (d2) ni leurs **copies** (d5) dans une IA grand public. C'est une violation de la confidentialité !`;
+                }
+                
+                showFeedback(feedbackId, message, false);
             }
         }
 
-        // Défi 3 : Drag and Drop (initialisation et vérification améliorées)
-        let draggedElement = null;
-        let associations = {}; // Pour suivre l'état
+        // --- Défi 3: Drag and Drop (Correspondance) ---
+        const dropZones = document.querySelectorAll('.drop-zone');
+        const draggableItems = document.querySelectorAll('.draggable-item');
 
-        document.addEventListener('DOMContentLoaded', function() {
-            const draggables = document.querySelectorAll('.draggable-item');
-            const dropZones = document.querySelectorAll('.drop-zone');
+        draggableItems.forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('text/plain', item.dataset.answer);
+                e.dataTransfer.effectAllowed = 'move';
+                setTimeout(() => item.classList.add('dragging'), 0);
+            });
+            item.addEventListener('dragend', () => item.classList.remove('dragging'));
+        });
 
-            // --- Gestion du Drag ---
-            draggables.forEach(item => {
-                item.addEventListener('dragstart', function(e) {
-                    draggedElement = this;
-                    e.dataTransfer.effectAllowed = 'move';
-                    // Ajout d'une classe pour rendre le feedback plus clair
-                    this.classList.add('dragging');
-                    // Retirer l'item de l'ancienne zone s'il vient d'une drop-zone
-                    const parentZone = this.parentElement.closest('.drop-zone');
-                    if (parentZone) {
-                        delete associations[parentZone.dataset.principle];
-                    }
-                });
-                item.addEventListener('dragend', function() {
-                    this.classList.remove('dragging');
-                });
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragover', (e) => {
+                e.preventDefault(); 
+                zone.classList.add('active');
+                e.dataTransfer.dropEffect = 'move';
             });
 
-            // --- Gestion du Drop ---
-            dropZones.forEach(zone => {
-                zone.addEventListener('dragover', function(e) {
-                    e.preventDefault(); // Nécessaire pour autoriser le drop
-                    this.classList.add('active');
-                });
-                zone.addEventListener('dragleave', function() {
-                    this.classList.remove('active');
-                });
-                zone.addEventListener('drop', function(e) {
-                    e.preventDefault();
-                    this.classList.remove('active');
+            zone.addEventListener('dragleave', () => {
+                zone.classList.remove('active');
+            });
 
-                    // Vérifie si un élément est déjà dans cette zone, et si oui, le renvoie à la zone d'exemples
-                    const existingItem = this.querySelector('.draggable-item');
-                    if (existingItem) {
-                        document.getElementById('examples').appendChild(existingItem);
-                        existingItem.classList.remove('dropped');
-                    }
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                zone.classList.remove('active');
+                const answer = e.dataTransfer.getData('text/plain');
+                const draggedElement = document.querySelector(`.draggable-item[data-answer="${answer}"].dragging`);
 
-                    // Ajout du nouvel élément
-                    this.querySelector('.drop-content').appendChild(draggedElement);
+                // Vérifier si la zone est vide
+                if (zone.querySelector('.draggable-item')) {
+                    return; // Laisser l'élément où il était s'il y a déjà un item
+                }
+                
+                if (draggedElement) {
+                    // Ajouter l'élément à la zone de dépôt
+                    zone.querySelector('.drop-content').appendChild(draggedElement);
                     draggedElement.classList.add('dropped');
-                    draggedElement.style.display = 'block';
-
-                    // Met à jour l'état des associations
-                    const principle = this.dataset.principle;
-                    const answer = draggedElement.dataset.answer;
-                    associations[principle] = answer;
-                });
-                // S'assurer que les zones de drop sans élément sont visibles
-                zone.addEventListener('dragenter', function(e) { e.preventDefault(); });
+                    draggedElement.classList.remove('dragging');
+                }
             });
         });
 
-        // Fonction de vérification Drag and Drop
         function checkMatching() {
-            const correctAssociations = {
-                'frugalite': 'frugalite',
-                'transparence': 'transparence',
-                'critique': 'critique',
-                'pedagogie': 'pedagogie'
-            };
-            
-            let allCorrect = true;
-            let correctCount = 0;
-            const dropZones = document.querySelectorAll('.drop-zone');
+            let correctMatches = 0;
+            let totalMatches = dropZones.length;
+            let message = '';
+            let isCorrect = true;
 
             dropZones.forEach(zone => {
-                const principle = zone.dataset.principle;
-                const droppedItem = zone.querySelector('.draggable-item');
+                const item = zone.querySelector('.draggable-item');
+                if (item && item.dataset.answer === zone.dataset.principle) {
+                    correctMatches++;
+                    zone.style.border = '2px solid var(--green-1)';
+                } else {
+                    zone.style.border = '2px dashed var(--red-trap)';
+                    isCorrect = false;
+                }
+            });
+            
+            if (correctMatches === totalMatches) {
+                message = "🎉 **Bravo !** Toutes les associations sont correctes. Vous maîtrisez les principes fondamentaux du cadre.";
+            } else {
+                message = `❌ **Réponse incorrecte.** Vous avez ${correctMatches} associations correctes sur ${totalMatches}. Revoyez les principes de Frugalité et de Transparence.`;
+            }
 
-                if (droppedItem && droppedItem.dataset.answer === correctAssociations[principle]) {
-                    zone.style.borderColor = 'var(--green-1)';
-                    zone.style.background = '#f0fdf4';
+            showFeedback('f3', message, isCorrect);
+        }
+
+        // --- Défi 4: Validation Progressivité ---
+        function validateProgressivity() {
+            const correctAnswers = {
+                'q4_a1': 'A', // Sensibilisation avant la 4e
+                'q4_a2': 'B', // Analyse critique 4e-3e
+                'q4_a3': 'C', // Autonomie Lycée
+                'q4_a4': 'A', // Discussion éthique avant la 4e (sans manipulation d'outil)
+                'q4_a5': 'B'  // Prompts 4e-3e
+            };
+
+            let correctCount = 0;
+            let isCorrect = true;
+            let incorrectDetails = [];
+
+            for (const id in correctAnswers) {
+                const select = document.getElementById(id);
+                if (select.value === correctAnswers[id]) {
+                    correctCount++;
+                    select.style.border = '2px solid var(--green-1)';
+                } else {
+                    isCorrect = false;
+                    select.style.border = '2px solid var(--red-trap)';
+                    incorrectDetails.push(`Activité ${id.slice(-1)}`);
+                }
+            }
+
+            let message;
+            if (isCorrect) {
+                message = `🥳 **Parfait !** Vous maîtrisez la progressivité : les activités les plus autonomes (Recherche) sont pour le Lycée, et les plus encadrées (Analyse Critique, Prompts) sont pour le collège.`;
+            } else {
+                message = `❌ **Attention, il y a des erreurs (${correctCount}/${Object.keys(correctAnswers).length} correctes).** Revoyez notamment : ${incorrectDetails.join(', ')}. Rappelez-vous que la manipulation autonome vient après la sensibilisation et l'analyse critique encadrée.`;
+            }
+            showFeedback('f4a', message, isCorrect);
+        }
+
+        // --- Défi 5: Trouvez les intrus (Interdits/Déconseillés) ---
+        function validateIntrus() {
+            // Intrusions (usages interdits/déconseillés)
+            const intrusIds = ['u2', 'u4', 'u5', 'u6'];
+            // Usages autorisés/recommandés
+            const autorisesIds = ['u1', 'u3'];
+            let correctCount = 0;
+            let allCorrect = true;
+
+            // 1. Vérifier que tous les intrus sont cochés
+            intrusIds.forEach(id => {
+                const checkbox = document.getElementById(id);
+                if (checkbox.checked) {
                     correctCount++;
                 } else {
-                    zone.style.borderColor = 'var(--red-trap)';
-                    zone.style.background = '#fef2f2';
                     allCorrect = false;
                 }
             });
 
-            if (allCorrect) {
-                showFeedback('f3', '🥳 <strong>Félicitations !</strong> Toutes les associations Principe-Pratique sont correctes.', true);
-            } else {
-                showFeedback('f3', `🤔 <strong>Attention, ${4 - correctCount} erreur(s)</strong>. Le code couleur vous guide : Vert pour les bonnes associations, Rouge pour celles qui sont incorrectes ou manquantes.`, false);
-            }
-        }
-
-        // Défi 4 : Progressivité (Selects)
-        function validateProgressivity() {
-            const answers = {
-                'q4_a1': 'A', // Sensibilisation (débranchée) -> Avant la 4e
-                'q4_a2': 'B', // Analyse critique ENCADRÉE -> 4e - 3e (début de l'autonomie critique)
-                'q4_a3': 'C', // Projet de recherche AUTONOME -> Lycée
-                'q4_a4': 'A', // Discussion éthique/environnementale (sans outil) -> Avant la 4e
-                'q4_a5': 'B'  // Rédaction de prompts EFFICACES (co-création) -> 4e - 3e (maîtrise des outils)
-            };
-            
-            let correctCount = 0;
-            const totalQuestions = Object.keys(answers).length;
-            let details = '<strong>Détails :</strong><ul>';
-
-            for (const id in answers) {
-                const select = document.getElementById(id);
-                const isCorrect = select.value === answers[id];
-                
-                if (isCorrect) {
-                    correctCount++;
-                    select.style.border = '2px solid var(--green-1)';
-                } else {
-                    select.style.border = '2px solid var(--red-trap)';
+            // 2. Vérifier qu'aucun autorisé n'est coché
+            autorisesIds.forEach(id => {
+                const checkbox = document.getElementById(id);
+                if (checkbox.checked) {
+                    allCorrect = false;
                 }
+            });
 
-                details += `<li><strong>${select.previousElementSibling.textContent.trim()}</strong> : ${isCorrect ? '✅' : '❌'} (Réponse attendue : ${answers[id]})</li>`;
-            }
-            details += '</ul>';
+            const feedbackId = 'f5';
+            let message = '';
 
-            if (correctCount === totalQuestions) {
-                showFeedback('f4a', '💯 <strong>Parfait !</strong> Vous maîtrisez la progressivité des usages (p.7 du cadre). ' + details, true);
+            if (allCorrect) {
+                message = `✅ **Excellent !** Vous avez identifié tous les usages non conformes :
+                    <ul>
+                        <li><strong>(u2) :</strong> Interdit pour les moins de 15 ans.</li>
+                        <li><strong>(u4) :</strong> Violation du RGPD (données nominatives).</li>
+                        <li><strong>(u5) :</strong> Déconseillé car non fiable (préférer le dialogue).</li>
+                        <li><strong>(u6) :</strong> Violation du principe de Supervision Humaine.</li>
+                    </ul>`;
+                showFeedback(feedbackId, message, true);
             } else {
-                showFeedback('f4a', `⚠️ <strong>Score : ${correctCount}/${totalQuestions}</strong>. Les usages de l'IA doivent s'adapter au niveau de maturité des élèves. ${details}`, false);
+                message = `❌ **Réponse incorrecte.** Un ou plusieurs choix ne sont pas corrects.
+                    <ul>
+                        <li>Rappel : <strong>(u1)</strong> (Plan de cours vérifié) et <strong>(u3)</strong> (Analyse critique) sont des usages recommandés. Ils ne devraient **pas** être cochés.</li>
+                        <li>Les autres (u2, u4, u5, u6) sont bien des intrus à cocher.</li>
+                    </ul>`;
+                showFeedback(feedbackId, message, false);
             }
         }
-        
-        // Défi 5 : Trouvez les intrus (Checkboxes)
-        function validateIntrus() {
-            // Intrus (interdits/déconseillés) : u2, u4, u5, u6
-            const u1 = document.getElementById('u1').checked;
-            const u2 = document.getElementById('u2').checked; // Intrus (création de compte < 15 ans)
-            const u3 = document.getElementById('u3').checked;
-            const u4 = document.getElementById('u4').checked; // Intrus (données personnelles)
-            const u5 = document.getElementById('u5').checked; // Intrus (détection non recommandée pour sanction)
-            const u6 = document.getElementById('u6').checked; // Intrus (manque de supervision humaine)
 
-            // Correct: u2, u4, u5, u6 cochés, et u1, u3 non cochés.
-            const correct = !u1 && u2 && !u3 && u4 && u5 && u6;
-            
-            if(correct) {
-                showFeedback('f5',
-                    '🎉 <strong>Victoire !</strong> Vous avez déniché tous les usages non conformes :<br><br>' +
-                    '❌ **u2** : Créer un compte IA grand public pour un mineur de moins de 15 ans est interdit (RGPD).<br>' +
-                    '❌ **u4** : Saisir notes et prénoms est un manquement à la protection des données personnelles.<br>' +
-                    '❌ **u5** : Détection d\'IA non recommandée pour sanction (manque de fiabilité).<br>' +
-                    '❌ **u6** : Remplacer intégralement le jugement professionnel est contraire à la Supervision Humaine.<br><br>' +
-                    '✅ **u1** et **u3** sont des usages recommandés et encadrés.',
-                    true);
-            } else {
-                let errors = [];
-                if(u1) errors.push('— Erreur : u1 (Générer un plan et l\'adapter) est un <strong>usage RECOMMANDE</strong>.');
-                if(!u2) errors.push('— Erreur : u2 (Création de compte élève) est <strong>INTERDIT</strong> (< 15 ans).');
-                if(u3) errors.push('— Erreur : u3 (Analyse critique) est un <strong>usage RECOMMANDE</strong>.');
-                if(!u4) errors.push('— Erreur : u4 (Saisie de notes et prénoms) est <strong>INTERDIT</strong> (RGPD).');
-                if(!u5) errors.push('— Erreur : u5 (Utiliser le logiciel de détection pour sanction) est <strong>DECONSEILLE</strong>.');
-                if(!u6) errors.push('— Erreur : u6 (Absence de relecture/Supervision) est <strong>INTERDIT</strong>.');
-
-                showFeedback('f5',
-                    '✘ <strong>Il y a des confusions !</strong> Les intrus sont les usages interdits ou déconseillés. Voici vos erreurs :<br>' + errors.join('<br>') +
-                    '<br><br><strong>Rappel :</strong> L\'usage d\'une IA par l\'enseignant doit toujours être sous Supervision Humaine.',
-                    false);
-            }
-        }
-        
-        // Défi 6 : Bilan (Sliders)
+        // --- Défi 6: Bilan (Sliders) ---
         function updateSliderValue(slider) {
-            document.getElementById(`val-${slider.id.split('-')[1]}`).textContent = slider.value + '%';
+            document.getElementById('val-' + slider.id.substring(7)).textContent = slider.value + '%';
         }
 
         function validateBilan() {
             const sliders = document.querySelectorAll('.mastery-slider');
             let totalScore = 0;
-            let lowestScore = 100;
-            let lowestPrinciple = '';
-            
-            // 1. Calcul du score et identification du point faible
+            let lowConfidenceAreas = [];
+
             sliders.forEach(slider => {
-                const value = parseInt(slider.value);
-                totalScore += value;
-                if (value < lowestScore) {
-                    lowestScore = value;
-                    lowestPrinciple = slider.dataset.principle;
+                const score = parseInt(slider.value);
+                totalScore += score;
+                if (score < 50) {
+                    lowConfidenceAreas.push(slider.dataset.principle);
                 }
             });
 
-            const globalScore = Math.round(totalScore / sliders.length);
-            
-            // 2. Affichage du score global
+            const averageScore = Math.round(totalScore / sliders.length);
             const scoreDisplay = document.getElementById('global-score');
-            scoreDisplay.textContent = globalScore + '%';
-            document.getElementById('results-container').style.display = 'block';
-            document.getElementById('results-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const resultsContainer = document.getElementById('results-container');
+            const messageElement = document.getElementById('mastery-level-message');
+            const recListElement = document.getElementById('recommendations-list');
+            
+            scoreDisplay.textContent = averageScore + '%';
+            resultsContainer.style.display = 'block';
 
-            // 3. Détermination du niveau de maîtrise
-            let masteryLevel = '';
-            if (globalScore < 40) {
-                masteryLevel = 'Niveau Débutant : Des fondamentaux sont à revoir.';
-            } else if (globalScore < 70) {
-                masteryLevel = 'Niveau Intermédiaire : Bonne compréhension, mais des zones d\'ombre subsistent.';
-            } else if (globalScore < 90) {
-                masteryLevel = 'Niveau Confirmé : Solide maîtrise, continuez sur cette lancée !';
+            let levelMessage = '';
+            let recommendationsHTML = '';
+
+            if (averageScore >= 80) {
+                levelMessage = "💪 **Niveau d'Expertise Élevé !** Vous êtes un référent potentiel dans votre établissement.";
+            } else if (averageScore >= 50) {
+                levelMessage = "👍 **Niveau de Maîtrise Satisfaisant.** Vous avez les bases pour des usages conformes. Concentrez-vous sur vos points faibles.";
             } else {
-                masteryLevel = 'Niveau Expert : Excellente maîtrise du cadre d\'usage !';
-            }
-            document.getElementById('mastery-level-description').textContent = masteryLevel;
-            
-            // 4. Génération des recommandations
-            const recList = document.getElementById('recommendation-list');
-            recList.innerHTML = ''; // Nettoyage
-            
-            if (globalScore < 90) {
-                recList.innerHTML += `<li>Concentrez-vous en priorité sur : <strong>${lowestPrinciple}</strong> (Score : ${lowestScore}%)</li>`;
+                levelMessage = "⚠️ **Maîtrise à Renforcer.** Attention, des risques éthiques ou légaux subsistent. Il est crucial de revoir les fondamentaux.";
             }
             
-            // Recommandations générales basées sur le score
-            if (lowestPrinciple.includes('données')) {
-                recList.innerHTML += '<li>Relisez la section RGPD : Mémorisez la règle "Jamais d\'information nominative dans les IA grand public".</li>';
+            messageElement.innerHTML = `<strong>${levelMessage}</strong>`;
+
+            if (lowConfidenceAreas.length > 0) {
+                recommendationsHTML = `<strong>Pistes d'amélioration prioritaires :</strong><ul>`;
+                lowConfidenceAreas.forEach(area => {
+                    recommendationsHTML += `<li>Revoir les consignes précises concernant le principe de <strong>${area}</strong> (chapitre 3 du Cadre).</li>`;
+                });
+                recommendationsHTML += `</ul>`;
+                recListElement.innerHTML = recommendationsHTML;
+            } else {
+                recListElement.innerHTML = `<strong>Poursuivez votre veille !</strong> Vous semblez maîtriser tous les aspects. N'oubliez pas que le cadre évolue avec les technologies.`;
             }
-            if (lowestPrinciple.includes('Impact') || lowestPrinciple.includes('Frugalité')) {
-                recList.innerHTML += '<li>Réfléchissez au principe de <strong>Frugalité</strong> : Utilisez l\'IA seulement si une recherche classique ne suffit pas (pour des raisons écologiques).</li>';
-            }
-            if (lowestPrinciple.includes('Supervision')) {
-                 recList.innerHTML += '<li>Attention au **jugement professionnel** : L\'IA est un assistant, pas un remplaçant, surtout pour les appréciations ou évaluations.</li>';
-            }
-             if (globalScore >= 90) {
-                recList.innerHTML += '<li>Félicitations ! Votre prochaine étape est de devenir <strong>formateur</strong> sur ce cadre pour vos collègues.</li>';
-            }
+
+            resultsContainer.scrollIntoView({ behavior: 'smooth' });
         }
+
+        // Initialisation du Drag and Drop au chargement
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialisation des valeurs des sliders
+            document.querySelectorAll('.mastery-slider').forEach(slider => updateSliderValue(slider));
+            
+            // Permet de rendre les éléments draggable à nouveau après un éventuel rechargement
+            const container = document.getElementById('examples');
+            dropZones.forEach(zone => {
+                const item = zone.querySelector('.draggable-item');
+                if (item) {
+                    container.appendChild(item); // Remet les items dans le container de base
+                    item.classList.remove('dropped');
+                }
+                zone.querySelector('.drop-content').innerHTML = '';
+                zone.style.border = '2px dashed var(--blue-light)';
+            });
+        });
     </script>
 </body>
 </html>
